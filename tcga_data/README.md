@@ -4,7 +4,7 @@ This directory contains scripts and data files for processing TCGA patient embed
 
 ## File Descriptions
 
-* **example_tcga_dataloader.py** A Python script containing a custom PyTorch `Dataset` and `DataLoader` implementation designed to align patient embeddings with cancer type labels.
+* **tcga_dataloader.py** A Python script containing a custom PyTorch `Dataset` and `DataLoader` implementation designed to align patient embeddings with cancer type labels.
 
 * **tcga_titan_embeddings.pkl** A pickled dictionary where keys are patient IDs and values contain lists of 768-dimensional feature vectors (embeddings).
 
