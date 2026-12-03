@@ -6,30 +6,24 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 # Updated to v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - name: Lint Check
+      - run: python -m pip install ruff==0.17.4
+      - name: Lint and format assignment code
         run: |
-          pip install ruff==0.1.14
-          ruff check .
-          ruff format --check .
-
+          ruff check src tests experiments scripts/pcam_audit.py scripts/plotting
+          ruff format --check src tests experiments scripts/pcam_audit.py scripts/plotting
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - name: Install Dependencies
+      - name: Install CPU PyTorch and the package
         run: |
-          pip install --upgrade pip
-          # CPU-only saves space and prevents OOM errors in CI
-          pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-          pip install pytest -e .
-      - name: Run Unit Tests
-        run: pytest tests/
+          python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e .
+      - run: python -m pytest tests/

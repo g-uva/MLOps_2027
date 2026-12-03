@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=pcam-bench
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --time=00:10:00
+#SBATCH --output=pcam-bench-%j.log
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+module load 2025
+module load Python/3.13.1-GCCcore-14.2.0
+source .venv/bin/activate
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+device=${1:?Pass cpu or cuda}
+batches=(1 4 16 32 64 128)
+batch=${batches[${SLURM_ARRAY_TASK_ID:-0}]}
+shift
+python -u experiments/benchmark.py --config experiments/configs/train_config.yaml --device "$device" --batch-size "$batch" --threads "$OMP_NUM_THREADS" "$@"

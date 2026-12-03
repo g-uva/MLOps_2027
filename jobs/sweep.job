@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=pcam-sweep
+#SBATCH --partition=gpu_course
+#SBATCH --gpus-per-node=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --time=01:00:00
+#SBATCH --array=0-7%2
+#SBATCH --output=pcam-sweep-%A_%a.log
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+module load 2025
+module load Python/3.13.1-GCCcore-14.2.0
+source .venv/bin/activate
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-2}"
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+case "${1:-grid}" in
+  grid)
+    batches=(32 64)
+    rates=(0.001 0.01)
+    widths=(32 64)
+    i=$SLURM_ARRAY_TASK_ID
+    options=(--batch-size "${batches[i / 4]}" --learning-rate "${rates[i / 2 % 2]}" --hidden-units "${widths[i % 2]}" 32)
+    ;;
+  seeds)
+    seeds=(42 43 44)
+    options=(--seed "${seeds[SLURM_ARRAY_TASK_ID]}")
+    ;;
+  *) echo 'Use grid or seeds' >&2; exit 2 ;;
+esac
+python -u experiments/train.py --config experiments/configs/train_config.yaml --device cuda --run-name "${1:-grid}-$SLURM_ARRAY_JOB_ID-$SLURM_ARRAY_TASK_ID" "${options[@]}"

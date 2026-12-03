@@ -1,37 +1,53 @@
 import argparse
-import torch
-import torch.optim as optim
-# from ml_core.data import get_dataloaders
-# from ml_core.models import MLP
-# from ml_core.solver import Trainer
-# from ml_core.utils import load_config, seed_everything, setup_logger
+import os
+from pathlib import Path
 
-# logger = setup_logger("Experiment_Runner")
+import torch
+
+from ml_core.data import get_dataloaders
+from ml_core.models import MLP
+from ml_core.solver import Trainer
+from ml_core.utils import load_config, seed_everything
+
 
 def main(args):
-    # 1. Load Config & Set Seed
-    # config = load_config(args.config)
-    
-    # 2. Setup Device
-    
-    # 3. Data
-    # train_loader, val_loader = get_dataloaders(config)
-    
-    # 4. Model
-    # model = MLP(...)
-    
-    # 5. Optimizer
-    # optimizer = optim.SGD(...)
-    
-    # 6. Trainer & Fit
-    # trainer = Trainer(...)
-    # trainer.fit(...)
-    pass
+    config = load_config(args.config)
+    config["seed"] = args.seed if args.seed is not None else config["seed"]
+    if args.run_name:
+        config["experiment_name"] = args.run_name
+    if args.data_path:
+        config["data"]["data_path"] = args.data_path
+    if args.batch_size:
+        config["data"]["batch_size"] = args.batch_size
+    if args.learning_rate is not None:
+        config["training"]["learning_rate"] = args.learning_rate
+    if args.hidden_units:
+        config["model"]["hidden_units"] = args.hidden_units
+    config["data"]["data_path"] = str(Path(config["data"]["data_path"]).resolve())
+    training = config["training"]
+    device = args.device or training.get("device", "auto")
+    if device == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    training["device"] = device
+    if training.get("deterministic", False):
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    seed_everything(config["seed"])
+    torch.use_deterministic_algorithms(training.get("deterministic", False))
+    torch.backends.cudnn.benchmark = False
+    train_loader, val_loader = get_dataloaders(config)
+    model = MLP(config["data"]["input_shape"], **config["model"]).to(device)
+    optimizer = torch.optim.SGD(model.parameters(), lr=training["learning_rate"])
+    Trainer(model, optimizer, config, device).fit(train_loader, val_loader)
+
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Train a Simple MLP on PCAM")
-    parser.add_argument("--config", type=str, required=True, help="Path to config yaml")
-    args = parser.parse_args()
-
-    main(args)
-    print("Skeleton: Implement main logic first.")
+    parser = argparse.ArgumentParser(description="Train the PCam MLP")
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--device", choices=["auto", "cpu", "cuda"])
+    parser.add_argument("--data-path")
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--run-name")
+    parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--learning-rate", type=float)
+    parser.add_argument("--hidden-units", type=int, nargs="+")
+    main(parser.parse_args())

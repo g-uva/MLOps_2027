@@ -1,20 +1,25 @@
-experiment_name: "pcam_mlp_baseline"
+experiment_name: pcam_mlp_baseline
 seed: 42
-
 data:
-  dataset_type: "pcam"
-  # TODO: download the dataset and set the relative path here
-  data_path: "./data/camelyonpatch_level_2" 
+  dataset_type: pcam
+  data_path: ./data/pcam
+  dataset_version: course-pcam
   input_shape: [3, 96, 96]
   batch_size: 32
   num_workers: 2
-
+  filter_train: false
 model:
   hidden_units: [64, 32]
   dropout_rate: 0.2
   num_classes: 2
-
 training:
-  epochs: 5
+  device: auto
+  epochs: 3
   learning_rate: 0.001
-  save_dir: "./experiments/results"
+  lr_step_size: 2
+  lr_gamma: 0.5
+  fbeta_beta: 2.0
+  deterministic: true
+  save_dir: ./experiments/results
+benchmark:
+  big_hidden_units: [512, 256, 128]

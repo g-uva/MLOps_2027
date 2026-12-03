@@ -1,3 +1,4 @@
+import os
 from typing import Callable, Optional, Tuple
 
 import h5py
@@ -14,41 +15,48 @@ class PCAMDataset(Dataset):
         transform: Optional[Callable] = None,
         filter_data: bool = False,
     ):
-        self.x_data = h5py.File(x_path, "r")["x"]
-        self.y_data = h5py.File(y_path, "r")["y"]
+        self.x_path = x_path
+        self.y_path = y_path
         self.transform = transform
+        self._pid = None
+        self._files = ()
+        with h5py.File(x_path, "r") as source:
+            images = source["x"]
+            self.indices = np.arange(len(images))
+            if filter_data:
+                valid = []
+                for start in range(0, len(images), 256):
+                    means = images[start : start + 256].mean(axis=(1, 2, 3))
+                    valid.extend(start + np.flatnonzero((means > 0) & (means < 255)))
+                self.indices = np.asarray(valid, dtype=np.int64)
 
-        # Initialize indices for filtering
-        self.indices = np.arange(len(self.x_data))
+    def _open_files(self):
+        # Each worker opens its own HDF5 handles on first access.
+        if self._pid != os.getpid():
+            for handle in self._files:
+                handle.close()
+            self._files = (h5py.File(self.x_path, "r"), h5py.File(self.y_path, "r"))
+            self._pid = os.getpid()
+        return self._files
 
-        if filter_data:
-            valid_indices = []
-            for i in range(len(self.x_data)):
-                # Heuristic: Drop blackouts (0) and washouts (255)
-                mean_val = np.mean(self.x_data[i])
-                if 0 < mean_val < 255:
-                    valid_indices.append(i)
-            self.indices = np.array(valid_indices)
+    def __getstate__(self):
+        return {**self.__dict__, "_pid": None, "_files": ()}
+
+    @property
+    def y_data(self):
+        return self._open_files()[1]["y"]
 
     def __len__(self) -> int:
         return len(self.indices)
 
     def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor]:
-        real_idx = self.indices[idx]
-        img = self.x_data[real_idx]
-        label = self.y_data[real_idx].item()
-
-        # Handle NaNs explicitly before clipping/casting
-        # This replaces NaNs with 0.0 (black)
-        img = np.nan_to_num(img, nan=0.0)
-
-        # Numerical Stability: Clip before uint8 cast
-        img = np.clip(img, 0, 255).astype(np.uint8)
-
-        if self.transform:
-            img = self.transform(img)
+        images, labels = self._open_files()
+        row = self.indices[idx]
+        image = images["x"][row]
+        label = labels["y"][row].item()
+        image = np.clip(np.nan_to_num(image, nan=0.0), 0, 255).astype(np.uint8)
+        if self.transform is not None:
+            image = self.transform(image)
         else:
-            # Basic conversion if no transform provided
-            img = torch.from_numpy(img).permute(2, 0, 1).float()
-
-        return img, torch.tensor(label, dtype=torch.long)
+            image = torch.from_numpy(image).permute(2, 0, 1).float()
+        return image, torch.tensor(label, dtype=torch.long)

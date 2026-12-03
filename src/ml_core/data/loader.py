@@ -1,41 +1,49 @@
+import random
 from pathlib import Path
-from typing import Dict, Tuple
 
+import h5py
 import numpy as np
+import torch
 from torch.utils.data import DataLoader, WeightedRandomSampler
 from torchvision import transforms
 
 from .pcam import PCAMDataset
 
 
-def get_dataloaders(config: Dict) -> Tuple[DataLoader, DataLoader]:
-    data_cfg = config["data"]
-    base_path = Path(data_cfg["data_path"])
+def seed_worker(worker_id):
+    seed = torch.initial_seed() % 2**32
+    random.seed(seed)
+    np.random.seed(seed)
 
-    def create_loader(split: str, use_sampler: bool = False):
-        x_p = str(base_path / f"camelyonpatch_level_2_split_{split}_x.h5")
-        y_p = str(base_path / f"camelyonpatch_level_2_split_{split}_y.h5")
 
-        # Using ToTensor handles the (C, H, W) conversion and scaling to [0, 1]
-        ds = PCAMDataset(x_p, y_p, transform=transforms.ToTensor())
-
-        sampler = None
-        if use_sampler:
-            # Flatten labels for weight calculation
-            labels = ds.y_data[:].flatten()
-            class_counts = np.bincount(labels)
-            weights = 1.0 / class_counts[labels]
-            sampler = WeightedRandomSampler(weights, len(weights))
-
-        return DataLoader(
-            ds,
-            batch_size=data_cfg["batch_size"],
-            sampler=sampler,
-            num_workers=data_cfg.get("num_workers", 0),
-            shuffle=(sampler is None),  # Shuffle only if not using sampler
+def make_dataloader(config, split):
+    data = config["data"]
+    stem = Path(data["data_path"]) / f"camelyonpatch_level_2_split_{split}"
+    train = split == "train"
+    dataset = PCAMDataset(
+        f"{stem}_x.h5",
+        f"{stem}_y.h5",
+        transform=transforms.ToTensor(),
+        filter_data=train and data.get("filter_train", False),
+    )
+    seed = config.get("seed", 42)
+    sampler = None
+    if train:
+        with h5py.File(dataset.y_path, "r") as source:
+            labels = source["y"][:].reshape(-1)[dataset.indices]
+        weights = 1.0 / np.bincount(labels)[labels]
+        sampler = WeightedRandomSampler(
+            weights, len(weights), generator=torch.Generator().manual_seed(seed)
         )
+    return DataLoader(
+        dataset,
+        batch_size=data["batch_size"],
+        sampler=sampler,
+        num_workers=data.get("num_workers", 0),
+        worker_init_fn=seed_worker,
+        generator=torch.Generator().manual_seed(seed + 1),
+    )
 
-    train_loader = create_loader("train", use_sampler=True)
-    val_loader = create_loader("valid", use_sampler=False)
 
-    return train_loader, val_loader
+def get_dataloaders(config):
+    return make_dataloader(config, "train"), make_dataloader(config, "valid")
