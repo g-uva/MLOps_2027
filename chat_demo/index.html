@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snellius chat demo</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 42rem; margin: 3rem auto; padding: 0 1rem; }
+    label { display: block; margin-bottom: .5rem; }
+    textarea, button { font: inherit; }
+    textarea { box-sizing: border-box; display: block; width: 100%; padding: .5rem; }
+    button { margin-top: .75rem; padding: .3rem .9rem; }
+    #response { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Snellius chat demo</h1>
+    <form>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" rows="6" required></textarea>
+      <button type="submit" disabled>Send</button>
+    </form>
+    <p id="status" role="status">Connecting…</p>
+    <p id="error"></p>
+    <div id="response" aria-live="polite"></div>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+    const promptBox = document.querySelector("#prompt");
+    const send = document.querySelector("button");
+    const statusLine = document.querySelector("#status");
+    const error = document.querySelector("#error");
+    const response = document.querySelector("#response");
+    const pollDelay = 5000;
+
+    function render(job) {
+      statusLine.textContent = job?.status || "Ready";
+      if (job?.job_id) statusLine.textContent += ` · Slurm job ${job.job_id}`;
+      error.textContent = job?.error || "";
+      response.textContent = job?.response || "";
+      send.disabled = Boolean(job?.active);
+      if (job?.active && job.job_id) setTimeout(refresh, pollDelay);
+    }
+
+    function retry() {
+      error.textContent = "Could not reach the local backend. Retrying.";
+      setTimeout(refresh, pollDelay);
+    }
+
+    async function refresh() {
+      try {
+        const result = await fetch("/job");
+        if (!result.ok) throw new Error();
+        render(await result.json());
+      } catch {
+        retry();
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (send.disabled) return;
+      send.disabled = true;
+      statusLine.textContent = "Submitting…";
+      error.textContent = "";
+      response.textContent = "";
+      try {
+        const result = await fetch("/job", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({prompt: promptBox.value}),
+        });
+        const job = await result.json();
+        render(result.ok || result.status === 409 ? job : {status: "Failed", error: job.error});
+      } catch {
+        retry();
+      }
+    });
+
+    refresh();
+  </script>
+</body>
+</html>
