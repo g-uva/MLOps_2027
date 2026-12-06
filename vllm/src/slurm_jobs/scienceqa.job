@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+
+# Run from vllm/src, as with the other vLLM jobs.
+repo_root="$(cd ../.. && pwd)"
+python="$repo_root/.venv/bin/python"
+
+if [[ ! -x "$python" ]]; then
+  echo "Python environment missing at $python. Set up the project's .venv first." >&2
+  exit 1
+fi
+
+"$python" -m pip install numpy huggingface-hub scikit-learn
+
+exec "$python" -u "$repo_root/datasets/scienceqa.py" \
+  --port "${PORT:?Set PORT to the vLLM embedding server port on this node}" \
+  --limit "${1:-${SCIENCEQA_LIMIT:-64}}"
+
