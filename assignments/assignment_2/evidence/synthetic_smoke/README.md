@@ -1,0 +1,1 @@
+Synthetic eight-image CLI smoke check only. These are not PCAM experimental results and must not be used as assignment performance evidence. Training, plotting, thresholded checkpoint evaluation, single-tile inference, sweep summary and comparison commands completed successfully.

@@ -26,6 +26,8 @@ def make_dataloader(config, split):
         transform=transforms.ToTensor(),
         filter_data=train and data.get("filter_train", False),
     )
+    if not len(dataset):
+        raise ValueError(f"No usable images in {split}")
     seed = config.get("seed", 42)
     sampler = None
     if train:
@@ -42,6 +44,9 @@ def make_dataloader(config, split):
         num_workers=data.get("num_workers", 0),
         worker_init_fn=seed_worker,
         generator=torch.Generator().manual_seed(seed + 1),
+        persistent_workers=data.get("num_workers", 0) > 0,
+        multiprocessing_context="spawn" if data.get("num_workers", 0) > 0 else None,
+        pin_memory=config.get("training", {}).get("device") == "cuda",
     )
 
 

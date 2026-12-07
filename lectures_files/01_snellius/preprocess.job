@@ -1,0 +1,30 @@
+#!/bin/bash
+# Set job requirements. For your thin_course jobs you can use 16 cores 
+# on a single node. Here we set the time limit to 1 hour, which Slurm
+# will use for scheduling. A shorter time results in less queueing, but 
+# Slurm will quit your job after this time regardless of whether your
+# work is done or not.
+#SBATCH --nodes=1 
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --partition=thin_course
+#SBATCH --time=01:00:00
+#SBATCH --output=array_%A_%a.out
+#SBATCH --error=array_%A_%a.err
+
+# Load environment modules
+module load 2025
+module load Python/3.13.1-GCCcore-14.2.0
+module load matplotlib/3.10.3-gfbf-2025a
+
+# Set output directory to /scratch-shared/<user>/data
+OUTPUT_DIR="/scratch-shared/${USER}/data"
+
+# Activate environment
+source my_venv/bin/activate
+
+# Execute program located in $HOME, using the environment
+# This program might write the pre-processed data to the output dir
+python $HOME/my_project/pre_process.py OUTPUT_DIR
+# Copy the output data to a folder in home
+scp -r OUTPUT_DIR $HOME/preprocessed_data

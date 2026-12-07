@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=assignment2-bench
+#SBATCH --partition=gpu_course
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --gpus-per-task=1
+#SBATCH --mem=16G
+#SBATCH --time=00:10:00
+#SBATCH --array=0-11%2
+#SBATCH --output=assignment2-bench-%A_%a.log
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+module load 2025
+module load Python/3.13.1-GCCcore-14.2.0
+source .venv-assignments/bin/activate
+export OMP_NUM_THREADS=2 MPLBACKEND=Agg
+batches=(8 16 32 128 256 512)
+i=$SLURM_ARRAY_TASK_ID
+batch=${batches[i % 6]}
+model=small
+options=()
+if (( i >= 6 )); then model=big; options+=(--big); fi
+if (( i == 11 )); then options+=(--gpu-memory-snapshot); fi
+python -u assignments/assignment_2/q08_benchmark_throughput.py --config assignments/assignment_2/config.yaml --device cuda --threads 2 --batch-size "$batch" --output "assignments/assignment_2/evidence/benchmark_${model}_${batch}.json" "${options[@]}"

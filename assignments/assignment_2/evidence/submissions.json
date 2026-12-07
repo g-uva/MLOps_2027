@@ -1,0 +1,111 @@
+[
+  {
+    "task": "CPU batch-1 benchmark",
+    "job_id": "30276909",
+    "partition": "rome",
+    "state": "COMPLETED",
+    "exit_code": "0:0"
+  },
+  {
+    "task": "EDA",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=rome",
+      "assignments/assignment_1/q07_eda.job"
+    ],
+    "returncode": 0,
+    "stdout": "30277029\n",
+    "stderr": "sbatch: Single-node jobs run on a shared node by default. Add --exclusive if you want to use a node exclusively.\nsbatch: A full node consists of 128 CPU cores, 229376 MiB of memory and 0 GPUs and can be shared by up to 8 jobs.\nsbatch: By default shared jobs get 1792 MiB of memory per CPU core, unless explicitly overridden with --mem-per-cpu, --mem-per-gpu or --mem.\nsbatch: You will be charged for 16 CPUs, based on the number of CPUs and the amount memory that you've requested.\n",
+    "job_id": "30277029"
+  },
+  {
+    "task": "Training, three seeds, reproducibility repeat and grid",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=gpu_h100",
+      "--time=01:30:00",
+      "assignments/assignment_2/run_training.job"
+    ],
+    "returncode": 0,
+    "stdout": "30277036\n",
+    "stderr": "sbatch: Single-node jobs run on a shared node by default. Add --exclusive if you want to use a node exclusively.\nsbatch: A full node consists of 64 CPU cores, 737280 MiB of memory and 4 GPUs and can be shared by up to 4 jobs.\nsbatch: By default shared jobs get 11520 MiB of memory per CPU core, unless explicitly overridden with --mem-per-cpu, --mem-per-gpu or --mem.\nsbatch: You will be charged for 1 GPUs, based on the number of CPUs, GPUs and the amount memory that you've requested.\n",
+    "job_id": "30277036",
+    "state": "CANCELLED",
+    "note": "Restarted with unchanged HDF5 files staged in job-local /dev/shm to avoid random shared-filesystem I/O."
+  },
+  {
+    "task": "GPU batch-1 benchmark",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=gpu_h100",
+      "assignments/assignment_2/q08_benchmark_gpu.job"
+    ],
+    "returncode": 0,
+    "stdout": "30277040\n",
+    "stderr": "sbatch: Single-node jobs run on a shared node by default. Add --exclusive if you want to use a node exclusively.\nsbatch: A full node consists of 64 CPU cores, 737280 MiB of memory and 4 GPUs and can be shared by up to 4 jobs.\nsbatch: By default shared jobs get 11520 MiB of memory per CPU core, unless explicitly overridden with --mem-per-cpu, --mem-per-gpu or --mem.\nsbatch: You will be charged for 1 GPUs, based on the number of CPUs, GPUs and the amount memory that you've requested.\n",
+    "job_id": "30277040"
+  },
+  {
+    "task": "Six batch sizes for small and big models",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=gpu_h100",
+      "assignments/assignment_2/q08_benchmark_array.job"
+    ],
+    "returncode": 0,
+    "stdout": "30277041\n",
+    "stderr": "sbatch: Single-node jobs run on a shared node by default. Add --exclusive if you want to use a node exclusively.\nsbatch: A full node consists of 64 CPU cores, 737280 MiB of memory and 4 GPUs and can be shared by up to 4 jobs.\nsbatch: By default shared jobs get 11520 MiB of memory per CPU core, unless explicitly overridden with --mem-per-cpu, --mem-per-gpu or --mem.\nsbatch: You will be charged for 1 GPUs, based on the number of CPUs, GPUs and the amount memory that you've requested.\n",
+    "job_id": "30277041"
+  },
+  {
+    "task": "Regenerate final execution reports",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=rome",
+      "--dependency=afterany:30277029:30277036:30277040:30277041",
+      "assignments/assignment_2/finalise_results.job"
+    ],
+    "returncode": 0,
+    "job_id": "30277043",
+    "stdout": "30277043\n",
+    "stderr": "sbatch: Single-node jobs run on a shared node by default. Add --exclusive if you want to use a node exclusively.\nsbatch: A full node consists of 128 CPU cores, 229376 MiB of memory and 0 GPUs and can be shared by up to 8 jobs.\nsbatch: By default shared jobs get 1792 MiB of memory per CPU core, unless explicitly overridden with --mem-per-cpu, --mem-per-gpu or --mem.\nsbatch: You will be charged for 16 CPUs, based on the number of CPUs and the amount memory that you've requested.\n"
+  },
+  {
+    "task": "Training suite with job-local staged PCAM",
+    "job_id": "30277471",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=gpu_h100",
+      "--time=01:30:00",
+      "assignments/assignment_2/run_training.job"
+    ],
+    "stdout": "30277471\n",
+    "stderr": "sbatch: Single-node jobs run on a shared node by default. Add --exclusive if you want to use a node exclusively.\nsbatch: A full node consists of 64 CPU cores, 737280 MiB of memory and 4 GPUs and can be shared by up to 4 jobs.\nsbatch: By default shared jobs get 11520 MiB of memory per CPU core, unless explicitly overridden with --mem-per-cpu, --mem-per-gpu or --mem.\nsbatch: You will be charged for 1 GPUs, based on the number of CPUs, GPUs and the amount memory that you've requested.\n"
+  },
+  {
+    "task": "Updated final report dependency",
+    "job_id": "30277043",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Access/permission denied for job 30277043\n"
+  },
+  {
+    "task": "Final reports after staged training and benchmarks",
+    "job_id": "30277497",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=rome",
+      "--dependency=afterany:30277029:30277471:30277040:30277041",
+      "assignments/assignment_2/finalise_results.job"
+    ],
+    "stdout": "30277497\n",
+    "stderr": "sbatch: Single-node jobs run on a shared node by default. Add --exclusive if you want to use a node exclusively.\nsbatch: A full node consists of 128 CPU cores, 229376 MiB of memory and 0 GPUs and can be shared by up to 8 jobs.\nsbatch: By default shared jobs get 1792 MiB of memory per CPU core, unless explicitly overridden with --mem-per-cpu, --mem-per-gpu or --mem.\nsbatch: You will be charged for 16 CPUs, based on the number of CPUs and the amount memory that you've requested.\n"
+  }
+]

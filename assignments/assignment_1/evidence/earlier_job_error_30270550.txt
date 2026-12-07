@@ -1,0 +1,2 @@
+/var/spool/slurm/slurmd/job30270550/slurm_script: line 12: import: command not found
+/var/spool/slurm/slurmd/job30270550/slurm_script: line 28: syntax error near unexpected token `10'

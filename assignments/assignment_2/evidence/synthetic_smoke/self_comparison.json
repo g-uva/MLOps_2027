@@ -1,0 +1,11 @@
+{
+  "same_effective_configuration": true,
+  "metrics.csv": {
+    "identical": true,
+    "maximum_absolute_difference": 0.0
+  },
+  "steps.csv": {
+    "identical": true,
+    "maximum_absolute_difference": 0.0
+  }
+}

@@ -10,11 +10,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - run: python -m pip install ruff==0.17.4
+      - run: python -m pip install ruff==0.17.6
       - name: Lint and format assignment code
         run: |
-          ruff check src tests experiments scripts/pcam_audit.py scripts/plotting
-          ruff format --check src tests experiments scripts/pcam_audit.py scripts/plotting
+          ruff check src tests experiments scripts/pcam_audit.py scripts/plotting assignments
+          ruff format --check src tests experiments scripts/pcam_audit.py scripts/plotting assignments
   test:
     runs-on: ubuntu-latest
     steps:
@@ -25,5 +25,5 @@ jobs:
       - name: Install CPU PyTorch and the package
         run: |
           python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -e .
+          python -m pip install -e ".[dev]"
       - run: python -m pytest tests/

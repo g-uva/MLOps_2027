@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=assignment-checks
+#SBATCH --partition=thin_course
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=00:15:00
+#SBATCH --output=assignment-checks-%j.log
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+module load 2025
+module load Python/3.13.1-GCCcore-14.2.0
+source .venv-assignments/bin/activate
+export OMP_NUM_THREADS=2 MPLBACKEND=Agg
+mkdir -p assignments/assignment_1/evidence assignments/assignment_2/evidence
+python -m pytest -v tests/ | tee assignments/assignment_1/evidence/pytest.txt
+python assignments/assignment_1/q08_check_mlp.py | tee assignments/assignment_1/evidence/mlp_check.txt
+python scripts/pcam_audit.py --samples 1024 --output assignments/assignment_1/evidence/eda
+python -m ruff check src tests experiments scripts/pcam_audit.py scripts/plotting assignments | tee assignments/assignment_1/evidence/lint.txt
+bash assignments/assignment_2/q07_collect_git_evidence.sh

@@ -22,13 +22,30 @@ class PCAMDataset(Dataset):
         self._files = ()
         with h5py.File(x_path, "r") as source:
             images = source["x"]
+            if images.ndim != 4 or images.shape[1:] != (96, 96, 3):
+                raise ValueError(f"Expected images (N, 96, 96, 3), got {images.shape}")
             self.indices = np.arange(len(images))
             if filter_data:
                 valid = []
                 for start in range(0, len(images), 256):
-                    means = images[start : start + 256].mean(axis=(1, 2, 3))
+                    block = images[start : start + 256]
+                    block = np.clip(np.nan_to_num(block, nan=0.0), 0, 255)
+                    means = block.mean(axis=(1, 2, 3))
                     valid.extend(start + np.flatnonzero((means > 0) & (means < 255)))
                 self.indices = np.asarray(valid, dtype=np.int64)
+            count = len(images)
+        with h5py.File(y_path, "r") as source:
+            labels = source["y"][:].reshape(-1)
+            if len(labels) != count or not np.isin(labels, [0, 1]).all():
+                raise ValueError(
+                    "Image/label counts must match and labels must be 0 or 1"
+                )
+
+    def close(self):
+        for handle in self._files:
+            handle.close()
+        self._files = ()
+        self._pid = None
 
     def _open_files(self):
         # Each worker opens its own HDF5 handles on first access.

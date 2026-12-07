@@ -1,9 +1,10 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.1.6
+    rev: v0.17.6
     hooks:
-      # Run the linter (check for bugs)
-      - id: ruff
-        args: [ --fix ]
-      # Run the formatter (make it pretty)
+      - id: ruff-check
+        args: [--fix]
+        files: '^(src/|tests/|experiments/|scripts/pcam_audit\.py$|scripts/plotting/|assignments/)'
       - id: ruff-format
+        types_or: [python, pyi]
+        files: '^(src/|tests/|experiments/|scripts/pcam_audit\.py$|scripts/plotting/|assignments/)'

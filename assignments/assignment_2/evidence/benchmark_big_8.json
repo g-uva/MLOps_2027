@@ -1,0 +1,14 @@
+{
+  "device": "cuda",
+  "hostname": "gcn142.local.snellius.surf.nl",
+  "slurm_job_id": "30277398",
+  "gpu": "NVIDIA H100",
+  "gpu_total_bytes": 99963305984,
+  "measurement": "resident-batch FP32 inference; excludes HDF5, transfer and backward",
+  "model": "big",
+  "parameters": 14320770,
+  "batch_size": 8,
+  "images_per_second": 54379.17926285169,
+  "batch_ms": 0.1471151295118034,
+  "peak_cuda_allocated_bytes": 92795904
+}

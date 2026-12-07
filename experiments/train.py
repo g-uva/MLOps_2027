@@ -23,6 +23,8 @@ def main(args):
         config["training"]["learning_rate"] = args.learning_rate
     if args.hidden_units:
         config["model"]["hidden_units"] = args.hidden_units
+    if args.epochs is not None:
+        config["training"]["epochs"] = args.epochs
     config["data"]["data_path"] = str(Path(config["data"]["data_path"]).resolve())
     training = config["training"]
     device = args.device or training.get("device", "auto")
@@ -36,7 +38,22 @@ def main(args):
     torch.backends.cudnn.benchmark = False
     train_loader, val_loader = get_dataloaders(config)
     model = MLP(config["data"]["input_shape"], **config["model"]).to(device)
-    optimizer = torch.optim.SGD(model.parameters(), lr=training["learning_rate"])
+    optimiser_name = training.get("optimiser", "sgd").lower()
+    if optimiser_name == "sgd":
+        optimizer = torch.optim.SGD(
+            model.parameters(),
+            lr=training["learning_rate"],
+            momentum=training.get("momentum", 0.0),
+            weight_decay=training.get("weight_decay", 0.0),
+        )
+    elif optimiser_name == "adamw":
+        optimizer = torch.optim.AdamW(
+            model.parameters(),
+            lr=training["learning_rate"],
+            weight_decay=training.get("weight_decay", 0.0),
+        )
+    else:
+        raise ValueError(f"Unsupported optimiser: {optimiser_name}")
     Trainer(model, optimizer, config, device).fit(train_loader, val_loader)
 
 
@@ -50,4 +67,5 @@ if __name__ == "__main__":
     parser.add_argument("--batch-size", type=int)
     parser.add_argument("--learning-rate", type=float)
     parser.add_argument("--hidden-units", type=int, nargs="+")
+    parser.add_argument("--epochs", type=int)
     main(parser.parse_args())

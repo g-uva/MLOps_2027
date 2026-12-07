@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 from sklearn.metrics import (
+    auc,
     average_precision_score,
     classification_report,
     confusion_matrix,
@@ -41,8 +42,14 @@ def plot_errors(dataset, labels, predictions, output):
 def main(args):
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     config = checkpoint["config"]
+    config["training"]["device"] = args.device
     if args.data_path:
         config["data"]["data_path"] = args.data_path
+    elif not Path(config["data"]["data_path"]).exists() and config["data"].get(
+        "source_data_path"
+    ):
+        # Staged job memory is temporary; the original location is kept for replay.
+        config["data"]["data_path"] = config["data"]["source_data_path"]
     model = MLP(config["data"]["input_shape"], **config["model"]).to(args.device)
     model.load_state_dict(checkpoint["model_state_dict"])
     loader = make_dataloader(config, args.split)
@@ -70,12 +77,17 @@ def main(args):
     )
     beta = config["training"]["fbeta_beta"]
     predictions = scores >= threshold
+    precision, recall, _ = precision_recall_curve(labels, scores)
     baseline = np.full_like(labels, checkpoint["majority_class"])
     report = {
         "split": args.split,
         "samples": len(labels),
         "loss": loss,
         "average_precision": float(average_precision_score(labels, scores)),
+        "pr_auc": float(auc(recall, precision)),
+        "accuracy": float((predictions == labels).mean()),
+        "majority_baseline_accuracy": float((baseline == labels).mean()),
+        "majority_baseline_average_precision": float(labels.mean()),
         "validation_threshold": threshold,
         "confusion_matrix": confusion_matrix(
             labels, predictions, labels=[0, 1]
@@ -84,8 +96,14 @@ def main(args):
             labels, predictions, labels=[0, 1], output_dict=True, zero_division=0
         ),
         "fbeta": float(fbeta_score(labels, predictions, beta=beta, zero_division=0)),
+        "default_threshold_classification_report": classification_report(
+            labels, scores >= 0.5, labels=[0, 1], output_dict=True, zero_division=0
+        ),
         "default_threshold_fbeta": float(
             fbeta_score(labels, scores >= 0.5, beta=beta, zero_division=0)
+        ),
+        "all_positive_baseline_fbeta": float(
+            fbeta_score(labels, np.ones_like(labels), beta=beta, zero_division=0)
         ),
         "majority_baseline_fbeta": float(
             fbeta_score(labels, baseline, beta=beta, zero_division=0)
@@ -115,6 +133,7 @@ def main(args):
         if args.output
         else Path(args.checkpoint).parent / f"{args.split}_report.json"
     )
+    output.parent.mkdir(parents=True, exist_ok=True)
     plot_errors(
         loader.dataset,
         labels,
@@ -123,6 +142,19 @@ def main(args):
     )
     output.write_text(rendered + "\n")
     precision, recall, _ = precision_recall_curve(labels, scores)
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+    axes[0].plot(recall, precision)
+    axes[0].set(xlabel="Recall", ylabel="Precision", title=f"{args.split} PR curve")
+    matrix = np.asarray(report["confusion_matrix"])
+    axes[1].imshow(matrix, cmap="Blues")
+    for (row, col), value in np.ndenumerate(matrix):
+        axes[1].text(col, row, str(value), ha="center", va="center")
+    axes[1].set(
+        xlabel="Predicted label", ylabel="True label", xticks=[0, 1], yticks=[0, 1]
+    )
+    fig.tight_layout()
+    fig.savefig(output.with_name(f"{output.stem}_metrics.png"), dpi=140)
+    plt.close(fig)
     np.savetxt(
         output.with_name(f"{output.stem}_pr.csv"),
         np.column_stack((recall, precision)),

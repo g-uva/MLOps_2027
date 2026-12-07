@@ -1,0 +1,2 @@
+Flattened input: 27648; output shape: (4, 2)
+Parameters: 1771682; weights updated: True

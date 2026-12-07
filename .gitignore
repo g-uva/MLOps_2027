@@ -7,3 +7,9 @@ experiments/results/
 *.egg-info/
 .venv
 data/
+.venv-assignments/
+
+# Raw Slurm logs are retained on disk; selected evidence is copied into assignments.
+assignment_*.log
+assignment2-*.log
+assignment-*.log

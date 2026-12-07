@@ -1,0 +1,19 @@
+{
+  "seeds": [
+    "experiments/results/assignment_runs/seed-42-30277471-20261206T173351.024772Z",
+    "experiments/results/assignment_runs/seed-43-30277471-20261206T173833.210543Z",
+    "experiments/results/assignment_runs/seed-44-30277471-20261206T174310.199515Z"
+  ],
+  "repeat": "experiments/results/assignment_runs/repeat-42-30277471-20261206T174745.459317Z",
+  "grid": [
+    "experiments/results/assignment_runs/grid-0-30277471-20261206T175227.108948Z",
+    "experiments/results/assignment_runs/grid-1-30277471-20261206T175712.096441Z",
+    "experiments/results/assignment_runs/grid-2-30277471-20261206T180154.121139Z",
+    "experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z",
+    "experiments/results/assignment_runs/grid-4-30277471-20261206T181124.158174Z",
+    "experiments/results/assignment_runs/grid-5-30277471-20261206T181600.859215Z",
+    "experiments/results/assignment_runs/grid-6-30277471-20261206T182035.981756Z",
+    "experiments/results/assignment_runs/grid-7-30277471-20261206T182514.092300Z"
+  ],
+  "champion": "experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z"
+}

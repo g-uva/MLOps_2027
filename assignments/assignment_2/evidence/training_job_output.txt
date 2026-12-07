@@ -1,0 +1,347 @@
+Job 30277471 on gcn142.local.snellius.surf.nl at 2026-12-06T18:33:38+01:00
+Staged unchanged PCAM files to /dev/shm/pcam-scur0961-30277471
+RUN: scripts/pcam_audit.py --samples 1024 --output assignments/assignment_1/evidence/eda
+{
+  "splits": {
+    "train": {
+      "class_counts": [
+        131072,
+        131072
+      ],
+      "pixel_dtype": "uint8",
+      "image_file_bytes": 7248299800,
+      "sampled_images": 1024,
+      "sampled_invalid_images": 0,
+      "samples": 262144,
+      "sampled_nan_pixels": 0,
+      "sampled_out_of_range_pixels": 0,
+      "sampled_black_or_white_tiles": 0,
+      "sampled_finite_pixel_min": 0.0,
+      "sampled_finite_pixel_max": 255.0,
+      "sampled_mean_intensity": 165.9915077774613
+    },
+    "valid": {
+      "class_counts": [
+        16399,
+        16369
+      ],
+      "pixel_dtype": "uint8",
+      "image_file_bytes": 906040528,
+      "sampled_images": 1024,
+      "sampled_invalid_images": 0,
+      "samples": 32768,
+      "sampled_nan_pixels": 0,
+      "sampled_out_of_range_pixels": 0,
+      "sampled_black_or_white_tiles": 0,
+      "sampled_finite_pixel_min": 0.0,
+      "sampled_finite_pixel_max": 255.0,
+      "sampled_mean_intensity": 163.1995726691352
+    },
+    "test": {
+      "class_counts": [
+        16391,
+        16377
+      ],
+      "pixel_dtype": "uint8",
+      "image_file_bytes": 906040528,
+      "sampled_images": 1024,
+      "sampled_invalid_images": 0,
+      "samples": 32768,
+      "sampled_nan_pixels": 0,
+      "sampled_out_of_range_pixels": 0,
+      "sampled_black_or_white_tiles": 0,
+      "sampled_finite_pixel_min": 0.0,
+      "sampled_finite_pixel_max": 255.0,
+      "sampled_mean_intensity": 161.37274297078451
+    }
+  },
+  "sampled_exact_image_overlaps": {
+    "train/valid": 0,
+    "train/test": 0,
+    "valid/test": 0
+  },
+  "patient_disjointness_verified": false
+}
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/seed-42-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5845224198419601, 'val_average_precision': 0.735031885436304, 'val_pr_auc': 0.7349575974141296, 'val_accuracy': 0.624664306640625, 'val_fbeta': 0.8640771526001705, 'threshold': 0.1767602264881134, 'train_loss': 0.6400959700404201, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.5837013623677194, 'val_average_precision': 0.7504714532459734, 'val_pr_auc': 0.7504002880455942, 'val_accuracy': 0.61322021484375, 'val_fbeta': 0.8631397111033394, 'threshold': 0.2549397051334381, 'train_loss': 0.6168210994219407, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.5745734419906512, 'val_average_precision': 0.756554246676019, 'val_pr_auc': 0.7564827532172953, 'val_accuracy': 0.65203857421875, 'val_fbeta': 0.8644624882420993, 'threshold': 0.30655041337013245, 'train_loss': 0.6029634390724823, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/seed-42-30277471-20261206T173351.024772Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/seed-43-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5855155441677198, 'val_average_precision': 0.732688733712636, 'val_pr_auc': 0.7326145243718765, 'val_accuracy': 0.628082275390625, 'val_fbeta': 0.8650050148310963, 'threshold': 0.14393503963947296, 'train_loss': 0.6401049821870402, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.6083560629049316, 'val_average_precision': 0.7558200407692014, 'val_pr_auc': 0.7557478534604136, 'val_accuracy': 0.62969970703125, 'val_fbeta': 0.8618918716497438, 'threshold': 0.4309028685092926, 'train_loss': 0.6146147692634258, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.5848062547156587, 'val_average_precision': 0.7646045733393212, 'val_pr_auc': 0.7645330071203957, 'val_accuracy': 0.642608642578125, 'val_fbeta': 0.8662669503363205, 'threshold': 0.22427819669246674, 'train_loss': 0.5972492415457964, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/seed-43-30277471-20261206T173833.210543Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/seed-44-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5998613944975659, 'val_average_precision': 0.7182651191481778, 'val_pr_auc': 0.7181840294818356, 'val_accuracy': 0.6280517578125, 'val_fbeta': 0.8656235668042535, 'threshold': 0.12901826202869415, 'train_loss': 0.6461441668216139, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.5840311172651127, 'val_average_precision': 0.7280164502310963, 'val_pr_auc': 0.7279406918816089, 'val_accuracy': 0.648040771484375, 'val_fbeta': 0.8670479760442922, 'threshold': 0.20185743272304535, 'train_loss': 0.6164073586114682, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.5790087012574077, 'val_average_precision': 0.7565537778383682, 'val_pr_auc': 0.7564835274884119, 'val_accuracy': 0.624267578125, 'val_fbeta': 0.8646196121033964, 'threshold': 0.2043081372976303, 'train_loss': 0.5992977100977441, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/seed-44-30277471-20261206T174310.199515Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/repeat-42-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5845224198419601, 'val_average_precision': 0.735031885436304, 'val_pr_auc': 0.7349575974141296, 'val_accuracy': 0.624664306640625, 'val_fbeta': 0.8640771526001705, 'threshold': 0.1767602264881134, 'train_loss': 0.6400959700404201, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.5837013623677194, 'val_average_precision': 0.7504714532459734, 'val_pr_auc': 0.7504002880455942, 'val_accuracy': 0.61322021484375, 'val_fbeta': 0.8631397111033394, 'threshold': 0.2549397051334381, 'train_loss': 0.6168210994219407, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.5745734419906512, 'val_average_precision': 0.756554246676019, 'val_pr_auc': 0.7564827532172953, 'val_accuracy': 0.65203857421875, 'val_fbeta': 0.8644624882420993, 'threshold': 0.30655041337013245, 'train_loss': 0.6029634390724823, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/repeat-42-30277471-20261206T174745.459317Z
+RUN: assignments/assignment_2/q01_compare_reproducibility.py experiments/results/assignment_runs/seed-42-30277471-20261206T173351.024772Z experiments/results/assignment_runs/repeat-42-30277471-20261206T174745.459317Z --output assignments/assignment_2/evidence/reproducibility.json
+{
+  "same_effective_configuration": true,
+  "metrics.csv": {
+    "identical": true,
+    "maximum_absolute_difference": 0.0
+  },
+  "steps.csv": {
+    "identical": true,
+    "maximum_absolute_difference": 0.0
+  }
+}
+RUN: scripts/plotting/plot_results_csv.py experiments/results/assignment_runs/seed-42-30277471-20261206T173351.024772Z experiments/results/assignment_runs/seed-43-30277471-20261206T173833.210543Z experiments/results/assignment_runs/seed-44-30277471-20261206T174310.199515Z --output assignments/assignment_2/evidence/three_seeds
+RUN: scripts/plotting/plot_results_csv.py experiments/results/assignment_runs/seed-42-30277471-20261206T173351.024772Z --output assignments/assignment_1/evidence/training
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-0-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.593378622434102, 'val_average_precision': 0.7308278420585056, 'val_pr_auc': 0.7307523411091585, 'val_accuracy': 0.6192626953125, 'val_fbeta': 0.8659612180133519, 'threshold': 0.16128702461719513, 'train_loss': 0.6444408886236488, 'learning_rate': 0.001}
+Epoch 2: {'val_loss': 0.5811217239242978, 'val_average_precision': 0.7479823446567501, 'val_pr_auc': 0.7479091862927421, 'val_accuracy': 0.61358642578125, 'val_fbeta': 0.8638044480233951, 'threshold': 0.22315987944602966, 'train_loss': 0.6207706054083246, 'learning_rate': 0.001}
+Epoch 3: {'val_loss': 0.5790205834200606, 'val_average_precision': 0.7517524035118115, 'val_pr_auc': 0.7516796816923078, 'val_accuracy': 0.611846923828125, 'val_fbeta': 0.8633870523707673, 'threshold': 0.2157684862613678, 'train_loss': 0.6096806666864723, 'learning_rate': 0.0005}
+Run artifacts: experiments/results/assignment_runs/grid-0-30277471-20261206T175227.108948Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-1-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5842109365621582, 'val_average_precision': 0.7394528603511131, 'val_pr_auc': 0.7393802082508935, 'val_accuracy': 0.616607666015625, 'val_fbeta': 0.8647461869710019, 'threshold': 0.1585446000099182, 'train_loss': 0.6366522991520469, 'learning_rate': 0.001}
+Epoch 2: {'val_loss': 0.5792101432161871, 'val_average_precision': 0.7510523163246217, 'val_pr_auc': 0.750980789341737, 'val_accuracy': 0.61590576171875, 'val_fbeta': 0.8626254047454748, 'threshold': 0.2406514436006546, 'train_loss': 0.6172978661452362, 'learning_rate': 0.001}
+Epoch 3: {'val_loss': 0.5732834697701037, 'val_average_precision': 0.7505329850154467, 'val_pr_auc': 0.7504613316554457, 'val_accuracy': 0.6143798828125, 'val_fbeta': 0.8627931396569829, 'threshold': 0.21704129874706268, 'train_loss': 0.6058901533797325, 'learning_rate': 0.0005}
+Run artifacts: experiments/results/assignment_runs/grid-1-30277471-20261206T175712.096441Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-2-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5968387852772139, 'val_average_precision': 0.7415793396084083, 'val_pr_auc': 0.7415098946295293, 'val_accuracy': 0.608489990234375, 'val_fbeta': 0.8620014810113191, 'threshold': 0.2581489086151123, 'train_loss': 0.6530462816444924, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.5943858136015479, 'val_average_precision': 0.743835567189194, 'val_pr_auc': 0.7437633117073108, 'val_accuracy': 0.596771240234375, 'val_fbeta': 0.8594473928059978, 'threshold': 0.2542104721069336, 'train_loss': 0.6287543983344221, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.6078229864069726, 'val_average_precision': 0.7437825131812744, 'val_pr_auc': 0.743710211305725, 'val_accuracy': 0.61083984375, 'val_fbeta': 0.8603085405290781, 'threshold': 0.22128723561763763, 'train_loss': 0.6211521307304793, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/grid-2-30277471-20261206T180154.121139Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-3-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5891897386754863, 'val_average_precision': 0.7353402762427881, 'val_pr_auc': 0.7352650415414815, 'val_accuracy': 0.61822509765625, 'val_fbeta': 0.8645730483804185, 'threshold': 0.18351948261260986, 'train_loss': 0.6410032807580137, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.5839445102901664, 'val_average_precision': 0.7663406368431577, 'val_pr_auc': 0.7662688757977634, 'val_accuracy': 0.63055419921875, 'val_fbeta': 0.8667299913551127, 'threshold': 0.2799921929836273, 'train_loss': 0.6150570688078005, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.5835649807995651, 'val_average_precision': 0.7694898990640506, 'val_pr_auc': 0.7694186563959591, 'val_accuracy': 0.6309814453125, 'val_fbeta': 0.8661619127964717, 'threshold': 0.23904381692409515, 'train_loss': 0.597344497065933, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-4-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.6159984783735126, 'val_average_precision': 0.7364980461259745, 'val_pr_auc': 0.7364106289438911, 'val_accuracy': 0.634368896484375, 'val_fbeta': 0.8657221128328054, 'threshold': 0.317554235458374, 'train_loss': 0.659794887091266, 'learning_rate': 0.001}
+Epoch 2: {'val_loss': 0.5990814659744501, 'val_average_precision': 0.737662784372441, 'val_pr_auc': 0.7375918019296739, 'val_accuracy': 0.61907958984375, 'val_fbeta': 0.8653162191716831, 'threshold': 0.22446639835834503, 'train_loss': 0.6372088812058792, 'learning_rate': 0.001}
+Epoch 3: {'val_loss': 0.5978653880301863, 'val_average_precision': 0.7336224563944359, 'val_pr_auc': 0.7335496494226462, 'val_accuracy': 0.618896484375, 'val_fbeta': 0.8652263920590265, 'threshold': 0.24361683428287506, 'train_loss': 0.6292528010089882, 'learning_rate': 0.0005}
+Run artifacts: experiments/results/assignment_runs/grid-4-30277471-20261206T181124.158174Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-5-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.6054493053816259, 'val_average_precision': 0.7345085053278324, 'val_pr_auc': 0.7344354755594569, 'val_accuracy': 0.6324462890625, 'val_fbeta': 0.8665712179329651, 'threshold': 0.26899638772010803, 'train_loss': 0.6561324145877734, 'learning_rate': 0.001}
+Epoch 2: {'val_loss': 0.5938096099998802, 'val_average_precision': 0.7431113933730166, 'val_pr_auc': 0.7430409615771012, 'val_accuracy': 0.634368896484375, 'val_fbeta': 0.8651972853197457, 'threshold': 0.2316255271434784, 'train_loss': 0.6307344090600964, 'learning_rate': 0.001}
+Epoch 3: {'val_loss': 0.5916444980539382, 'val_average_precision': 0.7386905435857082, 'val_pr_auc': 0.7386174995613924, 'val_accuracy': 0.63092041015625, 'val_fbeta': 0.8653055119288011, 'threshold': 0.24007825553417206, 'train_loss': 0.6237437431700528, 'learning_rate': 0.0005}
+Run artifacts: experiments/results/assignment_runs/grid-5-30277471-20261206T181600.859215Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-6-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5985365381930023, 'val_average_precision': 0.7307862891013981, 'val_pr_auc': 0.7307114562526313, 'val_accuracy': 0.623809814453125, 'val_fbeta': 0.8661517840045957, 'threshold': 0.17380699515342712, 'train_loss': 0.6497504698054399, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.5943564611952752, 'val_average_precision': 0.7535016879669882, 'val_pr_auc': 0.7534309456266602, 'val_accuracy': 0.6153564453125, 'val_fbeta': 0.8637805046187784, 'threshold': 0.35087183117866516, 'train_loss': 0.6227701875031926, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.5875048884190619, 'val_average_precision': 0.7514519581762694, 'val_pr_auc': 0.7513802356668048, 'val_accuracy': 0.650390625, 'val_fbeta': 0.864452918237499, 'threshold': 0.3343440592288971, 'train_loss': 0.6095139314420521, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/grid-6-30277471-20261206T182035.981756Z
+RUN: experiments/train.py --config assignments/assignment_2/evidence/effective_configs/grid-7-30277471.yaml --device cuda
+Epoch 1: {'val_loss': 0.5845224198419601, 'val_average_precision': 0.735031885436304, 'val_pr_auc': 0.7349575974141296, 'val_accuracy': 0.624664306640625, 'val_fbeta': 0.8640771526001705, 'threshold': 0.1767602264881134, 'train_loss': 0.6400959700404201, 'learning_rate': 0.01}
+Epoch 2: {'val_loss': 0.5837013623677194, 'val_average_precision': 0.7504714532459734, 'val_pr_auc': 0.7504002880455942, 'val_accuracy': 0.61322021484375, 'val_fbeta': 0.8631397111033394, 'threshold': 0.2549397051334381, 'train_loss': 0.6168210994219407, 'learning_rate': 0.01}
+Epoch 3: {'val_loss': 0.5745734419906512, 'val_average_precision': 0.756554246676019, 'val_pr_auc': 0.7564827532172953, 'val_accuracy': 0.65203857421875, 'val_fbeta': 0.8644624882420993, 'threshold': 0.30655041337013245, 'train_loss': 0.6029634390724823, 'learning_rate': 0.005}
+Run artifacts: experiments/results/assignment_runs/grid-7-30277471-20261206T182514.092300Z
+RUN: scripts/plotting/summarize_sweep.py experiments/results/assignment_runs/grid-0-30277471-20261206T175227.108948Z experiments/results/assignment_runs/grid-1-30277471-20261206T175712.096441Z experiments/results/assignment_runs/grid-2-30277471-20261206T180154.121139Z experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z experiments/results/assignment_runs/grid-4-30277471-20261206T181124.158174Z experiments/results/assignment_runs/grid-5-30277471-20261206T181600.859215Z experiments/results/assignment_runs/grid-6-30277471-20261206T182035.981756Z experiments/results/assignment_runs/grid-7-30277471-20261206T182514.092300Z --output assignments/assignment_2/evidence/search
+                                    run  seed  batch_size  learning_rate  first_hidden_width  val_average_precision  val_fbeta  val_loss
+grid-3-30277471-20261206T180641.821068Z    42          32          0.010                  64               0.769490   0.866162  0.583565
+grid-7-30277471-20261206T182514.092300Z    42         128          0.010                  64               0.756554   0.864462  0.574573
+grid-6-30277471-20261206T182035.981756Z    42         128          0.010                  32               0.753502   0.863781  0.594356
+grid-0-30277471-20261206T175227.108948Z    42          32          0.001                  32               0.751752   0.863387  0.579021
+grid-1-30277471-20261206T175712.096441Z    42          32          0.001                  64               0.751052   0.862625  0.579210
+grid-2-30277471-20261206T180154.121139Z    42          32          0.010                  32               0.743836   0.859447  0.594386
+grid-5-30277471-20261206T181600.859215Z    42         128          0.001                  64               0.743111   0.865197  0.593810
+grid-4-30277471-20261206T181124.158174Z    42         128          0.001                  32               0.737663   0.865316  0.599081
+Mean validation metrics: {'val_average_precision': 0.7508700373097679, 'val_fbeta': 0.8637972825088773}
+Best run: grid-3-30277471-20261206T180641.821068Z
+RUN: experiments/inference.py --checkpoint experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z/best_model.pt --device cuda --split test --output assignments/assignment_2/evidence/champion_test.json
+{
+  "split": "test",
+  "samples": 32768,
+  "loss": 0.6499383423069958,
+  "average_precision": 0.7214387482404574,
+  "pr_auc": 0.7213414087424967,
+  "accuracy": 0.60833740234375,
+  "majority_baseline_accuracy": 0.500213623046875,
+  "majority_baseline_average_precision": 0.499786376953125,
+  "validation_threshold": 0.23904381692409515,
+  "confusion_matrix": [
+    [
+      4879,
+      11512
+    ],
+    [
+      1322,
+      15055
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.7868085792614095,
+      "recall": 0.29766335183942405,
+      "f1-score": 0.4319228045325779,
+      "support": 16391.0
+    },
+    "1": {
+      "precision": 0.5666804682500847,
+      "recall": 0.9192770348659706,
+      "f1-score": 0.7011456780923994,
+      "support": 16377.0
+    },
+    "accuracy": 0.60833740234375,
+    "macro avg": {
+      "precision": 0.676744523755747,
+      "recall": 0.6084701933526973,
+      "f1-score": 0.5665342413124886,
+      "support": 32768.0
+    },
+    "weighted avg": {
+      "precision": 0.676791548193524,
+      "recall": 0.60833740234375,
+      "f1-score": 0.5664767291019503,
+      "support": 32768.0
+    }
+  },
+  "fbeta": 0.8175400488732012,
+  "default_threshold_classification_report": {
+    "0": {
+      "precision": 0.5949232343909928,
+      "recall": 0.8865230919406991,
+      "f1-score": 0.7120246961975696,
+      "support": 16391.0
+    },
+    "1": {
+      "precision": 0.7770586120100683,
+      "recall": 0.39586004762777066,
+      "f1-score": 0.5245145631067961,
+      "support": 16377.0
+    },
+    "accuracy": 0.64129638671875,
+    "macro avg": {
+      "precision": 0.6859909232005306,
+      "recall": 0.6411915697842349,
+      "f1-score": 0.6182696296521828,
+      "support": 32768.0
+    },
+    "weighted avg": {
+      "precision": 0.6859520148862199,
+      "recall": 0.64129638671875,
+      "f1-score": 0.6183096861381336,
+      "support": 32768.0
+    }
+  },
+  "default_threshold_fbeta": 0.4389243205914612,
+  "all_positive_baseline_fbeta": 0.8332146200496561,
+  "majority_baseline_fbeta": 0.0,
+  "brightness_slices": {
+    "dark": {
+      "samples": 24,
+      "positives": 0,
+      "fbeta": 0.0
+    },
+    "bright": {
+      "samples": 7750,
+      "positives": 1497,
+      "fbeta": 0.5958132045088567
+    },
+    "middle": {
+      "samples": 24994,
+      "positives": 14880,
+      "fbeta": 0.8445876006186295
+    }
+  }
+}
+RUN: experiments/inference.py --checkpoint experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z/best_model.pt --device cuda --split valid --output assignments/assignment_2/evidence/champion_valid.json
+{
+  "split": "valid",
+  "samples": 32768,
+  "loss": 0.5835649807995651,
+  "average_precision": 0.7694898990640506,
+  "pr_auc": 0.7694186563959591,
+  "accuracy": 0.6309814453125,
+  "majority_baseline_accuracy": 0.500457763671875,
+  "majority_baseline_average_precision": 0.499542236328125,
+  "validation_threshold": 0.23904381692409515,
+  "confusion_matrix": [
+    [
+      4454,
+      11945
+    ],
+    [
+      147,
+      16222
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9680504238209084,
+      "recall": 0.27160192694676505,
+      "f1-score": 0.4241904761904762,
+      "support": 16399.0
+    },
+    "1": {
+      "precision": 0.5759221784357581,
+      "recall": 0.9910196102388662,
+      "f1-score": 0.7284893120172444,
+      "support": 16369.0
+    },
+    "accuracy": 0.6309814453125,
+    "macro avg": {
+      "precision": 0.7719863011283332,
+      "recall": 0.6313107685928157,
+      "f1-score": 0.5763398941038603,
+      "support": 32768.0
+    },
+    "weighted avg": {
+      "precision": 0.7721658031937866,
+      "recall": 0.6309814453125,
+      "f1-score": 0.576200597151425,
+      "support": 32768.0
+    }
+  },
+  "fbeta": 0.8661619127964717,
+  "default_threshold_classification_report": {
+    "0": {
+      "precision": 0.6507410558366543,
+      "recall": 0.8862125739374352,
+      "f1-score": 0.7504389135598472,
+      "support": 16399.0
+    },
+    "1": {
+      "precision": 0.8211787254432199,
+      "recall": 0.5234895228786121,
+      "f1-score": 0.6393821817639158,
+      "support": 16369.0
+    },
+    "accuracy": 0.70501708984375,
+    "macro avg": {
+      "precision": 0.7359598906399372,
+      "recall": 0.7048510484080237,
+      "f1-score": 0.6949105476618815,
+      "support": 32768.0
+    },
+    "weighted avg": {
+      "precision": 0.7358818704664722,
+      "recall": 0.70501708984375,
+      "f1-score": 0.6949613853992148,
+      "support": 32768.0
+    }
+  },
+  "default_threshold_fbeta": 0.5644109549340676,
+  "all_positive_baseline_fbeta": 0.8330788648670657,
+  "majority_baseline_fbeta": 0.0,
+  "brightness_slices": {
+    "dark": {
+      "samples": 24,
+      "positives": 0,
+      "fbeta": 0.0
+    },
+    "bright": {
+      "samples": 7458,
+      "positives": 1014,
+      "fbeta": 0.6077313054499366
+    },
+    "middle": {
+      "samples": 25286,
+      "positives": 15355,
+      "fbeta": 0.8901680838903081
+    }
+  }
+}
+RUN: experiments/inference.py --checkpoint experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z/best_model.pt --device cuda --index 0
+{"tile": 0, "label": 0, "positive_probability": 0.09115276485681534, "prediction": 0}
+RUN: assignments/build_results.py

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=assignment_2
+#SBATCH --partition=gpu_course
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --gpus-per-task=1
+#SBATCH --mem=32G
+#SBATCH --time=01:30:00
+#SBATCH --output=assignment_2-%j.log
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+module load 2025
+module load Python/3.13.1-GCCcore-14.2.0
+source .venv-assignments/bin/activate
+export OMP_NUM_THREADS=2
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export MPLBACKEND=Agg
+echo "Job $SLURM_JOB_ID on $(hostname) at $(date --iso-8601=seconds)"
+# Stage raw, unchanged files once; the Linux page cache and shm are job-local.
+PCAM_STAGED_PATH="/dev/shm/pcam-${USER}-${SLURM_JOB_ID}"
+export PCAM_STAGED_PATH
+mkdir -p "$PCAM_STAGED_PATH"
+trap 'rm -rf -- "$PCAM_STAGED_PATH"' EXIT
+python -u assignments/stage_data.py --destination "$PCAM_STAGED_PATH" "$@"
+echo "Staged unchanged PCAM files to $PCAM_STAGED_PATH"
+python -u assignments/run_experiments.py "$@"

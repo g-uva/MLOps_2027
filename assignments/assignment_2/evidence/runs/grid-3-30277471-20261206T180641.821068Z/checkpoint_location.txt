@@ -1,0 +1,1 @@
+/gpfs/home6/scur0961/MLOps_2027/experiments/results/assignment_runs/grid-3-30277471-20261206T180641.821068Z/best_model.pt

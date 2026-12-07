@@ -1,0 +1,96 @@
+{
+  "split": "valid",
+  "samples": 32768,
+  "loss": 0.5835649807995651,
+  "average_precision": 0.7694898990640506,
+  "pr_auc": 0.7694186563959591,
+  "accuracy": 0.6309814453125,
+  "majority_baseline_accuracy": 0.500457763671875,
+  "majority_baseline_average_precision": 0.499542236328125,
+  "validation_threshold": 0.23904381692409515,
+  "confusion_matrix": [
+    [
+      4454,
+      11945
+    ],
+    [
+      147,
+      16222
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9680504238209084,
+      "recall": 0.27160192694676505,
+      "f1-score": 0.4241904761904762,
+      "support": 16399.0
+    },
+    "1": {
+      "precision": 0.5759221784357581,
+      "recall": 0.9910196102388662,
+      "f1-score": 0.7284893120172444,
+      "support": 16369.0
+    },
+    "accuracy": 0.6309814453125,
+    "macro avg": {
+      "precision": 0.7719863011283332,
+      "recall": 0.6313107685928157,
+      "f1-score": 0.5763398941038603,
+      "support": 32768.0
+    },
+    "weighted avg": {
+      "precision": 0.7721658031937866,
+      "recall": 0.6309814453125,
+      "f1-score": 0.576200597151425,
+      "support": 32768.0
+    }
+  },
+  "fbeta": 0.8661619127964717,
+  "default_threshold_classification_report": {
+    "0": {
+      "precision": 0.6507410558366543,
+      "recall": 0.8862125739374352,
+      "f1-score": 0.7504389135598472,
+      "support": 16399.0
+    },
+    "1": {
+      "precision": 0.8211787254432199,
+      "recall": 0.5234895228786121,
+      "f1-score": 0.6393821817639158,
+      "support": 16369.0
+    },
+    "accuracy": 0.70501708984375,
+    "macro avg": {
+      "precision": 0.7359598906399372,
+      "recall": 0.7048510484080237,
+      "f1-score": 0.6949105476618815,
+      "support": 32768.0
+    },
+    "weighted avg": {
+      "precision": 0.7358818704664722,
+      "recall": 0.70501708984375,
+      "f1-score": 0.6949613853992148,
+      "support": 32768.0
+    }
+  },
+  "default_threshold_fbeta": 0.5644109549340676,
+  "all_positive_baseline_fbeta": 0.8330788648670657,
+  "majority_baseline_fbeta": 0.0,
+  "brightness_slices": {
+    "dark": {
+      "samples": 24,
+      "positives": 0,
+      "fbeta": 0.0
+    },
+    "bright": {
+      "samples": 7458,
+      "positives": 1014,
+      "fbeta": 0.6077313054499366
+    },
+    "middle": {
+      "samples": 25286,
+      "positives": 15355,
+      "fbeta": 0.8901680838903081
+    }
+  }
+}

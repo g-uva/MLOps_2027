@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0 -- /gpfs/home6/scur0961/MLOps_2027/.venv-assignments/bin/python
+cachedir: .pytest_cache
+rootdir: /gpfs/home6/scur0961/MLOps_2027
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests/test_assignment_workflow.py::test_nan_cleaning_precedes_filter_and_cast PASSED [ 11%]
+tests/test_assignment_workflow.py::test_workers_and_checkpoint_roundtrip PASSED [ 22%]
+tests/test_data_loader.py::TestPCAMPipeline::test_numerical_stability PASSED [ 33%]
+tests/test_data_loader.py::TestPCAMPipeline::test_heuristic_filtering PASSED [ 44%]
+tests/test_data_loader.py::TestPCAMPipeline::test_dataloader_output_logic PASSED [ 55%]
+tests/test_data_loader.py::TestPCAMPipeline::test_weighted_sampling PASSED [ 66%]
+tests/test_imports.py::test_imports PASSED                               [ 77%]
+tests/test_model_shapes.py::TestMLPImplementation::test_forward_pass PASSED [ 88%]
+tests/test_model_shapes.py::TestMLPImplementation::test_backprop PASSED  [100%]
+
+============================== 9 passed in 31.46s ==============================

@@ -1,0 +1,61 @@
+{
+  "splits": {
+    "train": {
+      "class_counts": [
+        131072,
+        131072
+      ],
+      "pixel_dtype": "uint8",
+      "image_file_bytes": 7248299800,
+      "sampled_images": 1024,
+      "sampled_invalid_images": 0,
+      "samples": 262144,
+      "sampled_nan_pixels": 0,
+      "sampled_out_of_range_pixels": 0,
+      "sampled_black_or_white_tiles": 0,
+      "sampled_finite_pixel_min": 0.0,
+      "sampled_finite_pixel_max": 255.0,
+      "sampled_mean_intensity": 165.9915077774613
+    },
+    "valid": {
+      "class_counts": [
+        16399,
+        16369
+      ],
+      "pixel_dtype": "uint8",
+      "image_file_bytes": 906040528,
+      "sampled_images": 1024,
+      "sampled_invalid_images": 0,
+      "samples": 32768,
+      "sampled_nan_pixels": 0,
+      "sampled_out_of_range_pixels": 0,
+      "sampled_black_or_white_tiles": 0,
+      "sampled_finite_pixel_min": 0.0,
+      "sampled_finite_pixel_max": 255.0,
+      "sampled_mean_intensity": 163.1995726691352
+    },
+    "test": {
+      "class_counts": [
+        16391,
+        16377
+      ],
+      "pixel_dtype": "uint8",
+      "image_file_bytes": 906040528,
+      "sampled_images": 1024,
+      "sampled_invalid_images": 0,
+      "samples": 32768,
+      "sampled_nan_pixels": 0,
+      "sampled_out_of_range_pixels": 0,
+      "sampled_black_or_white_tiles": 0,
+      "sampled_finite_pixel_min": 0.0,
+      "sampled_finite_pixel_max": 255.0,
+      "sampled_mean_intensity": 161.37274297078451
+    }
+  },
+  "sampled_exact_image_overlaps": {
+    "train/valid": 0,
+    "train/test": 0,
+    "valid/test": 0
+  },
+  "patient_disjointness_verified": false
+}

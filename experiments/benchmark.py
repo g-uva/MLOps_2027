@@ -1,7 +1,10 @@
 import argparse
 import json
+import os
+import platform
 import subprocess
 import time
+from pathlib import Path
 
 import torch
 
@@ -40,6 +43,13 @@ def main(args):
         elapsed = time.perf_counter() - start
     result = {
         "device": args.device,
+        "hostname": platform.node(),
+        "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+        "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+        "gpu_total_bytes": torch.cuda.get_device_properties(device).total_memory
+        if device.type == "cuda"
+        else None,
+        "measurement": "resident-batch FP32 inference; excludes HDF5, transfer and backward",
         "model": "big" if args.big else "baseline",
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
         "batch_size": len(images),
@@ -50,6 +60,9 @@ def main(args):
         else None,
     }
     print(json.dumps(result))
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":
@@ -63,4 +76,5 @@ if __name__ == "__main__":
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--big", action="store_true")
     parser.add_argument("--gpu-memory-snapshot", action="store_true")
+    parser.add_argument("--output", type=Path)
     main(parser.parse_args())

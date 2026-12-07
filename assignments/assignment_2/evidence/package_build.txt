@@ -1,0 +1,14 @@
+Processing /scratch-local/63221/pcam-handover-_0mnzw57/source
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: ml_core
+  Building wheel for ml_core (pyproject.toml): started
+  Building wheel for ml_core (pyproject.toml): finished with status 'done'
+  Created wheel for ml_core: filename=ml_core-0.1.0-py3-none-any.whl size=11690 sha256=e0958a0572a24cf918fa99ab09d2548651360015ba00600820c0d30941c099c8
+  Stored in directory: /gpfs/scratch1/nodespecific/int4/63221/pip-ephem-wheel-cache-yqcytrhn/wheels/8b/4c/79/bba884f20442e641462ccb39a7f973f877e033dc93e03c4c3f
+Successfully built ml_core
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+
+Verified dataset and trainer modules in the clean-built wheel.

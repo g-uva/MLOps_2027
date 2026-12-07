@@ -1,0 +1,18 @@
+Observed during this implementation session:
+
+1. Existing environment:
+ModuleNotFoundError: No module named 'h5py'
+
+2. Editable installation in the existing .venv:
+ERROR: Package 'ml-core' requires a different Python: 3.9.25 not in '>=3.10'
+
+Resolution: created .venv-assignments using the loaded Python 3.13.1 module and installed the declared runtime dependencies. The final package dependency check passed.
+
+3. Initial multiprocessing check:
+DeprecationWarning: This process ... is multi-threaded, use of fork() may lead to deadlocks in the child.
+
+Resolution: DataLoader workers now use the spawn context with per-process HDF5 handles. Final pytest run: 9 passed, no warnings.
+
+4. The course partitions rejected submission because this account's active budget covers standard partitions. Exact messages are in ../../assignment_2/evidence/course_partition_rejections.txt (remove the space in this explanatory path).
+
+5. The first GPU suite (30277036) was cancelled after observing shared-filesystem I/O waits. Replacement job 30277471 stages unchanged data in /dev/shm before training. No data labels or images were modified.

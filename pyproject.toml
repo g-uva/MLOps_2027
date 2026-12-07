@@ -10,25 +10,13 @@ description = "My MLOps project for SURF / UvA"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "numpy",
-"scikit-learn",
-    "h5py",
-    "matplotlib",
-    "seaborn",
-    "pandas",
-    "torch",
-    "torchvision",
-    "torcheval",
-    "tensorboard",
-    "umap-learn",
-    "tqdm",
-    "pyyaml",
-    "python-dotenv",
-    # Dev tools
-    "pytest",
-    "ruff",
-    "pre-commit",
+    "numpy", "scikit-learn", "h5py", "matplotlib", "pandas",
+    "torch", "torchvision", "pyyaml",
 ]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff==0.17.6", "pre-commit"]
+exploration = ["seaborn", "torcheval", "tensorboard", "umap-learn", "python-dotenv"]
 
 # --- TOOL CONFIGURATION ---
 [tool.ruff]

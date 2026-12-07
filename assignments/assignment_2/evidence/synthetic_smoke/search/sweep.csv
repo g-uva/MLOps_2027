@@ -1,0 +1,2 @@
+run,seed,batch_size,learning_rate,first_hidden_width,val_average_precision,val_fbeta,val_loss
+synthetic-only-smoke-20261206T172856.934530Z,42,4,0.01,4,0.7678571428571428,0.8695652173913043,2.645932674407959

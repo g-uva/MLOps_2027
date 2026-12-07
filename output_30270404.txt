@@ -1,0 +1,7 @@
+Job ID: 30270404
+Compute node: tcn6.local.snellius.surf.nl
+Started: 2026-12-06T17:00:23+01:00
+Python version: 3.13.1
+Sum of squares: 333332833333500000
+Calculation completed successfully.
+Finished: 2026-12-06T17:00:23+01:00

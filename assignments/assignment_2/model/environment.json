@@ -1,0 +1,11 @@
+{
+  "git_commit": "a86363f1b23af6e0d25781a8a6f1a94d917c7627",
+  "git_dirty": true,
+  "python": "3.13.1",
+  "platform": "Linux-5.14.0-687.69.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "torch": "2.8.0+cu128",
+  "cuda_build": "12.8",
+  "hostname": "gcn142.local.snellius.surf.nl",
+  "slurm_job_id": "30277471",
+  "gpu": "NVIDIA H100"
+}

@@ -9,6 +9,8 @@
 #SBATCH --output=output_%j.txt
 #SBATCH --error=error_%j.txt
 
+import time
+
 set -euo pipefail
 
 module load 2025
@@ -20,8 +22,10 @@ echo "Job ID: $SLURM_JOB_ID"
 echo "Compute node: $(hostname)"
 echo "Started: $(date --iso-8601=seconds)"
 
+
 python -u first_job.py
 
+time.sleep(10)
 echo "Finished: $(date --iso-8601=seconds)"
 
 source /home/scur0961/MLOps_2027/.venv/bin/activate

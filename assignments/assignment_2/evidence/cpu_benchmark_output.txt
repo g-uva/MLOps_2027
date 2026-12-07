@@ -1,0 +1,1 @@
+{"device": "cpu", "hostname": "tcn4.local.snellius.surf.nl", "slurm_job_id": "30276909", "gpu": null, "gpu_total_bytes": null, "measurement": "resident-batch FP32 inference; excludes HDF5, transfer and backward", "model": "baseline", "parameters": 1771682, "batch_size": 1, "images_per_second": 4181.4750182201005, "batch_ms": 0.2391500596422702, "peak_cuda_allocated_bytes": null}

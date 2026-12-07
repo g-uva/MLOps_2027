@@ -1,0 +1,43 @@
+origin	git@github.com:g-uva/MLOps_2027 (fetch)
+origin	git@github.com:g-uva/MLOps_2027 (push)
+upstream	git@github.com:SURF-ML/MLOps_2026.git (fetch)
+upstream	git@github.com:SURF-ML/MLOps_2026.git (push)
+ M .github/workflows/ci.yml
+ M .gitignore
+ M README.md
+ M experiments/benchmark.py
+ M experiments/inference.py
+ M experiments/train.py
+ M first_job.job
+ M pyproject.toml
+ M requirements.txt
+ M scripts/pcam_audit.py
+ M src/ml_core/data/loader.py
+ M src/ml_core/data/pcam.py
+ M src/ml_core/solver/trainer.py
+ M src/ml_core/utils/tracker.py
+?? assignments/
+?? error_30270404.txt
+?? error_30270550.txt
+?? lectures_files/01_snellius/
+?? output_30270404.txt
+?? output_30270550.txt
+?? tests/test_assignment_workflow.py
+* a6d1664 Working on the last assignment.
+* 86f19d0 First UI test.
+* 4972667 Realising final assessment.
+* 569375a Adding data/ folder to .gitignore.
+* 052cbd5 randomize the server port to not create conflicts on the node
+* 143b4dd Create README.md
+* b66e3d5 readme for the files in this dir
+* 2b388e0 final_assignment_data_vllm_scripts
+| * a86363f Assignment 1 and 2 execution.
+| * d1887f1 Adding lectures and assignment 1.
+| * 7abc8d8 Executing the first exercise.
+|/  
+| * afd2aa4 add simple trace generator
+| * 08361e4 Add profiling
+|/  
+*   aecc531 Merge pull request #5 from SURF-ML/add_minimal_example_version
+|\  
+| * 409dfbc pre commit linting

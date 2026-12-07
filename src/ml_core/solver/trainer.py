@@ -1,7 +1,13 @@
 import h5py
 import numpy as np
 import torch
-from sklearn.metrics import average_precision_score, fbeta_score, precision_recall_curve
+from sklearn.metrics import (
+    accuracy_score,
+    auc,
+    average_precision_score,
+    fbeta_score,
+    precision_recall_curve,
+)
 from torch import nn
 
 from ..utils import ExperimentTracker
@@ -64,6 +70,10 @@ class Trainer:
             images, targets = images.to(self.device), targets.to(self.device)
             self.optimizer.zero_grad(set_to_none=True)
             loss = self.criterion(self.model(images), targets)
+            if not torch.isfinite(loss):
+                raise FloatingPointError(
+                    f"Non-finite training loss at epoch {epoch_idx}, step {step}"
+                )
             loss.backward()
             if epoch_idx <= 3:
                 norms = [
@@ -82,9 +92,12 @@ class Trainer:
             self.model, dataloader, self.criterion, self.device
         )
         threshold = select_threshold(labels, scores, self.beta)
+        precision, recall, _ = precision_recall_curve(labels, scores)
         metrics = {
             "val_loss": loss,
             "val_average_precision": float(average_precision_score(labels, scores)),
+            "val_pr_auc": float(auc(recall, precision)),
+            "val_accuracy": float(accuracy_score(labels, scores >= threshold)),
             "val_fbeta": float(
                 fbeta_score(
                     labels, scores >= threshold, beta=self.beta, zero_division=0

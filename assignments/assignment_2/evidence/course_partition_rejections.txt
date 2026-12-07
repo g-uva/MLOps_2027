@@ -1,0 +1,7 @@
+thin_course:
+sbatch: error: No compute budget was found for the partition thin_course.
+sbatch: error: Batch job submission failed: Access/permission denied
+
+gpu_course:
+sbatch: error: No compute budget was found for the partition gpu_course.
+sbatch: error: Batch job submission failed: Access/permission denied
