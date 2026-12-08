@@ -1,0 +1,10 @@
+# Lecture 1 notebooks: PyTorch Introduction I and II.
+# Use Python 3.13. Pins match the environment used for notebook validation.
+# pip selects platform-specific dependencies; do not copy Snellius CUDA pins.
+torch==2.8.0
+torchvision==0.23.0
+numpy==2.5.5
+matplotlib==3.11.2
+h5py==3.16.0
+scipy==1.18.1
+ipykernel==7.4.0

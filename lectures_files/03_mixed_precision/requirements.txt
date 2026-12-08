@@ -1,0 +1,5 @@
+# Python 3.13. Direct dependencies pinned to the locally validated environment.
+torch==2.8.0
+numpy==2.3.5
+matplotlib==3.11.2
+ipykernel==7.4.0

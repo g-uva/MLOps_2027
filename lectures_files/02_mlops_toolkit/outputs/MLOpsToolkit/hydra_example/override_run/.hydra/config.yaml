@@ -1,0 +1,7 @@
+learning_rate: 0.01
+batch_size: 64
+num_epochs: 10
+data_path: data/train.csv
+model:
+  type: vgg19
+  pretrained: true

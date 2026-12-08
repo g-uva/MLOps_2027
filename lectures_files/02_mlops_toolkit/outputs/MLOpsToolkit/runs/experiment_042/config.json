@@ -1,0 +1,8 @@
+{
+  "learning_rate": 0.03,
+  "batch_size": 64,
+  "num_epochs": 8,
+  "seed": 42,
+  "model": "MLP16-24-2",
+  "dataset_hash": "4456f9f6af1f02cc98b9f6a5d3422518836156aaf677445bded56aa386e175af"
+}

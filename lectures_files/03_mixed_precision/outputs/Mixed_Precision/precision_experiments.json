@@ -1,0 +1,95 @@
+{
+  "python": "3.13.12",
+  "torch": "2.8.0",
+  "device": "cpu",
+  "gpu": null,
+  "cuda_capability": null,
+  "epochs": 4,
+  "seed": 42,
+  "dataset": "synthetic 256 x 16 binary classification",
+  "timing_scope": "tiny teaching run, first-use overhead included; not a throughput benchmark",
+  "trials": [
+    {
+      "mode": "cpu_fp32",
+      "executed": true,
+      "device": "cpu",
+      "losses": [
+        0.6709735095500946,
+        0.6491584181785583,
+        0.6293370127677917,
+        0.6094882041215897
+      ],
+      "gradient_norms": [
+        0.39229264855384827,
+        0.39930129051208496,
+        0.3342232406139374,
+        0.4104876220226288,
+        0.40062934160232544,
+        0.37754955887794495,
+        0.43322017788887024,
+        0.3846628963947296,
+        0.5785396695137024,
+        0.38012951612472534,
+        0.3247860074043274,
+        0.36256057024002075,
+        0.3170255124568939,
+        0.3599775731563568,
+        0.4706037938594818,
+        0.38624516129493713
+      ],
+      "elapsed_seconds_including_first_use": 0.014782790909521282,
+      "peak_cuda_allocated_bytes": null
+    },
+    {
+      "mode": "cuda_tf32",
+      "executed": false,
+      "reason": "CUDA unavailable"
+    },
+    {
+      "mode": "cuda_fp16",
+      "executed": false,
+      "reason": "CUDA unavailable"
+    },
+    {
+      "mode": "cuda_fp16_scaled",
+      "executed": false,
+      "reason": "CUDA unavailable"
+    },
+    {
+      "mode": "cpu_bf16",
+      "executed": true,
+      "device": "cpu",
+      "losses": [
+        0.6709016114473343,
+        0.6490985006093979,
+        0.6293012946844101,
+        0.6094920635223389
+      ],
+      "gradient_norms": [
+        0.3921715319156647,
+        0.3995615541934967,
+        0.33469709753990173,
+        0.41038912534713745,
+        0.40095481276512146,
+        0.37781575322151184,
+        0.43308234214782715,
+        0.3848732113838196,
+        0.5783883929252625,
+        0.37983715534210205,
+        0.3251141607761383,
+        0.3628710210323334,
+        0.3171391189098358,
+        0.3602648675441742,
+        0.4706314504146576,
+        0.38599470257759094
+      ],
+      "elapsed_seconds_including_first_use": 0.005393458064645529,
+      "peak_cuda_allocated_bytes": null
+    },
+    {
+      "mode": "cuda_bf16",
+      "executed": false,
+      "reason": "CUDA unavailable"
+    }
+  ]
+}

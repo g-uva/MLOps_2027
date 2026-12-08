@@ -1,0 +1,20 @@
+[
+  {
+    "notebook": "l1_1.ipynb",
+    "code_cells": 21,
+    "executed_cells": 21,
+    "errors": 0
+  },
+  {
+    "notebook": "l1_1_big.ipynb",
+    "code_cells": 10,
+    "executed_cells": 10,
+    "errors": 0
+  },
+  {
+    "notebook": "l1_2.ipynb",
+    "code_cells": 18,
+    "executed_cells": 18,
+    "errors": 0
+  }
+]
