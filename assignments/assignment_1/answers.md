@@ -1,3 +1,5 @@
+> Organisation update: the original numbered scripts and assignment-specific jobs mentioned below are archived in `archive/notebook_sources/assignments/`. Use `Assignment_1.ipynb` as the current question-based entry point. Recorded results remain unchanged.
+
 # Assignment 1 — Questions 7–9
 
 Author: Gonçalo Ferreira. Account: `scur0961`. Repository: https://github.com/g-uva/MLOps_2027.

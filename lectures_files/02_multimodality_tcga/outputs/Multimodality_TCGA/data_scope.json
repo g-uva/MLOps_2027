@@ -1,7 +1,0 @@
-{
-  "description": "SYNTHETIC SCHEMA DEMONSTRATION \u2014 not TCGA",
-  "real_tcga": false,
-  "matched_patients": 90,
-  "visualised_patients": 90,
-  "live_vllm_executed": false
-}

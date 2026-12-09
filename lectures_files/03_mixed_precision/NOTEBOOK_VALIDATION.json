@@ -1,9 +1,0 @@
-{
-  "notebook": "Mixed_Precision.ipynb",
-  "executed_cells": 13,
-  "code_cells": 13,
-  "errors": 0,
-  "python": "3.13.12",
-  "hardware": "local Mac CPU; CUDA examples explicitly not run",
-  "requirements": "requirements.txt"
-}

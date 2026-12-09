@@ -36,35 +36,32 @@ Alternatively change `data.data_path` in `assignments/assignment_2/config.yaml`.
 
 ## Assignment organisation
 
-- `assignments/assignment_1/`: Q7 EDA, Q8 model check, Q9 training and loss plots, with answers.
-- `assignments/assignment_2/`: separate numbered scripts for Q1–Q9, configurations, benchmark jobs and answers.
+- `assignments/assignment_1/Assignment_1.ipynb`: question-based notebook, with configuration, answers and evidence alongside it.
+- `assignments/assignment_2/Assignment_2.ipynb`: question-based notebook, with model, configurations, answers and evidence alongside it.
 - `src/ml_core/`: shared dataset, loaders, MLP, trainer and separate experiment tracker.
 - `experiments/`: reusable training, checkpoint evaluation and benchmark entry points.
 - `tests/`: fixture-based numerical cleaning, sampling, shapes, backpropagation, worker and checkpoint checks.
-- `lectures_files/`: original lecture reference snippets, retained unchanged.
+- `lectures_files/`: chapter-based lecture notebooks and local requirements.
+- `archive/`: superseded scripts, earlier notebook versions and generated teaching artifacts.
 
-See [the question-by-question commands](assignments/README.md).
+See [the assignment notebook guide](assignments/README.md).
 
 ## Checks and exploratory analysis
 
-```bash
-sbatch --partition=rome assignments/assignment_1/run_checks.job
-```
-
-This runs tests, a model update demonstration, EDA and Ruff on a CPU compute node, saving terminal evidence in `assignments/assignment_1/evidence/`.
+Open Assignment 1's notebook for executable checks and recorded PCAM plots. The shared test suite can also be run with `python -m pytest tests/` from the repository root.
 
 ## Training and model selection
 
-For the Assignment 1 three-epoch run:
+Inside an appropriate compute allocation, for the Assignment 1 three-epoch run:
 
 ```bash
-sbatch --partition=gpu_h100 assignments/assignment_1/run_training.job
+python experiments/train.py --config assignments/assignment_1/config.yaml --data-path data/pcam --device cuda
 ```
 
 For all Assignment 2 training experiments:
 
 ```bash
-sbatch --partition=gpu_h100 assignments/assignment_2/run_training.job
+python assignments/run_experiments.py --config assignments/assignment_2/config.yaml
 ```
 
 The suite uses three seeds, one identical seed-42 repeat and an eight-point grid over learning rate, batch size and hidden width. Validation AP selects the checkpoint and champion; validation F2 selects its threshold. Test data is evaluated after selection. Runs save resolved YAML, epoch/step CSVs, code/environment information and model weights. `source.zip` captures uncommitted assignment code too.
@@ -82,7 +79,7 @@ python experiments/train.py --config RUN_DIRECTORY/config.yaml --data-path data/
 After the suite has exported its selected champion:
 
 ```bash
-python assignments/assignment_2/q09_predict_checkpoint.py \
+python experiments/inference.py \
   --checkpoint assignments/assignment_2/model/best_model.pt \
   --data-path data/pcam --split test --index 0
 ```
@@ -91,14 +88,7 @@ Omit `--index 0` to evaluate the complete test split. Use a compute allocation f
 
 ## Throughput
 
-```bash
-sbatch --partition=rome assignments/assignment_2/q08_benchmark_cpu.job
-sbatch --partition=gpu_h100 assignments/assignment_2/q08_benchmark_gpu.job
-sbatch --partition=gpu_h100 assignments/assignment_2/q08_benchmark_array.job
-python assignments/build_results.py
-```
-
-The benchmark isolates warmed-up float32 forward passes on a resident batch. It explicitly synchronises CUDA and excludes HDF5 loading, transfers, backpropagation and logging. CPU/GPU batch-1 jobs and six batch sizes for small/big MLPs produce JSON evidence. The largest big-model task logs `nvidia-smi`.
+Use Assignment 2, Q8 to view the recorded throughput tables and regenerate the plots. `experiments/benchmark.py` remains the reusable benchmark entry point; run `python experiments/benchmark.py --help` for configuration options. Cluster work requires an appropriate compute allocation. Original assignment-specific jobs are historical references in `archive/notebook_sources/assignments/`.
 
 ## Collaboration and offline handover
 

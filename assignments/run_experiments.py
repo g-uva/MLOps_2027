@@ -81,7 +81,7 @@ def main():
     ]
     repeated = train(args.config, f"repeat-42-{args.suite_id}", seed=42)
     call(
-        "assignments/assignment_2/q01_compare_reproducibility.py",
+        "scripts/compare_reproducibility.py",
         seeds[0],
         repeated,
         "--output",

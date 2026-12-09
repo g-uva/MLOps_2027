@@ -14,3 +14,12 @@ data/
 assignment_*.log
 assignment2-*.log
 assignment-*.log
+
+# Notebook runtime artifacts
+.ipynb_checkpoints/
+__pycache__/
+lectures_files/**/outputs/
+lectures_files/**/mlruns/
+assignments/assignment_*/notebook_outputs/
+assignments/assignment_*/mlruns/
+archive/generated_artifacts/

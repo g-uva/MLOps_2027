@@ -1,3 +1,5 @@
+> Organisation update: the original numbered scripts and assignment-specific jobs mentioned below are archived in `archive/notebook_sources/assignments/`. Use `Assignment_2.ipynb` as the current question-based entry point. Recorded results remain unchanged.
+
 # Assignment 2 — Answers and implementation
 
 Author: Gonçalo Ferreira (`scur0961`). Repository: https://github.com/g-uva/MLOps_2027.
@@ -59,7 +61,7 @@ torch.backends.cudnn.benchmark = False
 
 6. To reproduce a run: locate it in `evidence/runs.json`; read its config and environment; recover its recorded commit plus changes or its `source.zip`; recreate matching Python/dependencies; restore the same dataset; run `python experiments/train.py --config RUN/config.yaml --data-path data/pcam --device cuda`. Compare the numerical CSVs with `q01_compare_reproducibility.py`. Reproducing solely from HEAD would omit uncommitted changes.
 
-7. To use its checkpoint: `python assignments/assignment_2/q09_predict_checkpoint.py --checkpoint RUN/best_model.pt --data-path data/pcam --split test --index 0`. The checkpoint contains model configuration, weights and the validation-selected threshold. Use the same input cleaning/scaling. Load only trusted checkpoints.
+7. To use its checkpoint: `python experiments/inference.py --checkpoint RUN/best_model.pt --data-path data/pcam --split test --index 0`. The checkpoint contains model configuration, weights and the validation-selected threshold. Use the same input cleaning/scaling. Load only trusted checkpoints.
 
 8. Potential deployment problems: (i) stain/scanner shift — monitor representative slices and validate/recalibrate on independent target-domain data; (ii) changed prevalence or false-negative costs — monitor precision/recall and calibration, and revise thresholds on labelled validation data rather than production test outcomes; (iii) inconsistent packages or preprocessing — distribute a versioned environment, source, input contract and regression checks. Latency and memory must also be assessed on the intended hardware.
 

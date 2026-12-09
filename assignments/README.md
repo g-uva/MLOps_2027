@@ -1,33 +1,10 @@
-# PCAM assignment scripts
+# Assignment notebooks
 
-Run commands from the **repository root**. Keep the underlying implementation in `src/ml_core`; the numbered `.py` files expose one task each without copying model/training logic. Original lecture snippets are retained as reference material.
+- `assignment_1/Assignment_1.ipynb`: Q1–Q9.
+- `assignment_2/Assignment_2.ipynb`: Q1–Q9, including both parts of Q5 and the appendices.
 
-## Assignment 1: Q7–Q9
+Use Python 3.13. From the repository root, install `python -m pip install -r assignments/requirements-notebooks.txt`, then select that environment in VS Code. Keep the complete repository layout. Set PCAM_DATA_PATH for real-data cells.
 
-```bash
-sbatch --partition=rome assignments/assignment_1/run_checks.job
-sbatch --partition=gpu_h100 assignments/assignment_1/run_training.job
-python assignments/assignment_1/q07_exploratory_analysis.py --output assignments/assignment_1/evidence/eda
-python assignments/assignment_1/q08_check_mlp.py
-python assignments/assignment_1/q09_plot_losses.py RUN_DIRECTORY --output assignments/assignment_1/evidence/training
-```
+Notebooks are the primary entry points. They contain tasks, answers, executable examples and recorded results. The numbered scripts and assignment-specific shell/Slurm scripts are archived under `archive/notebook_sources/assignments/`. They retain their original contents and paths as historical records; use the notebooks and shared implementations for current work.
 
-Answers: `assignment_1/answers.md`; measured evidence: `assignment_1/execution_results.md`.
-
-## Assignment 2: Q1–Q9
-
-```bash
-sbatch --partition=gpu_h100 assignments/assignment_2/run_training.job
-sbatch --partition=rome assignments/assignment_2/q08_benchmark_cpu.job
-sbatch --partition=gpu_h100 assignments/assignment_2/q08_benchmark_gpu.job
-sbatch --partition=gpu_h100 assignments/assignment_2/q08_benchmark_array.job
-python assignments/build_results.py
-```
-
-The training suite includes three seeds, an identical seed-42 repeat and an eight-point hyperparameter grid. It saves the selected champion before opening test data. Job scripts request bounded course resources. They use `.venv-assignments`, separate from the pre-existing `.venv`.
-
-Answers: `assignment_2/answers.md`; measured evidence: `assignment_2/execution_results.md`. Follow each numbered file's `--help` for individual tasks. Group-member repeat runs, genuine PR review and hosted CI evidence require the group; they are marked explicitly in the answers.
-
-## Current allocation (6 December 2026)
-
-The account currently has standard `rome` and GPU budgets but no budget linked to `thin_course` or `gpu_course`. The submitted execution commands therefore override the partition with `--partition=rome` or `--partition=gpu_h100`. The job files retain course defaults for use when the course allocation is available. These standard-partition measurements are not presented as course-partition measurements. Submission IDs and commands are in `assignments/assignment_2/evidence/submissions.json`; the completed jobs have regenerated the execution reports.
+Shared code remains in `src/ml_core/`, `experiments/`, `scripts/` and `tests/`. Existing YAML configurations, measured evidence, selected model and Markdown answers remain in their assignment directories. Full training is explicitly controlled and is not launched by default Run All. Personal/group details, actual PR reviews and hosted CI evidence remain participant responsibilities.
