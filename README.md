@@ -1,6 +1,7 @@
 # PCAM — Assignments 1 and 2
 
-This repository contains a PyTorch MLP pipeline for PatchCamelyon, with lazy HDF5 loading, numerical cleaning, weighted sampling, reproducible training, checkpoint inference and recorded experiment artefacts.
+This repository contains a PyTorch MLP pipeline for PatchCamelyon, with lazy HDF5 loading, numerical cleaning, weighted sampling, reproducible training, checkpoint inference anps -p 1046693 -o comm,stat,wchan:30; echo "$TMPDIR"; df -h /tmp /dev/shm; ls -d /tmp/tmp.*/pyarrow 2>/dev/null | tail -3
+d recorded experiment artefacts.
 
 ## Installation
 

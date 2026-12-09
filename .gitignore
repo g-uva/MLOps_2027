@@ -9,6 +9,7 @@ experiments/results/
 data/
 .venv-assignments/
 .venv/
+_runs/
 
 # Raw Slurm logs are retained on disk; selected evidence is copied into assignments.
 assignment_*.log
