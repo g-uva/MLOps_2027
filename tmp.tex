@@ -1,0 +1,556 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Packages ---
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{fourier} 
+\usepackage[top=2.5cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings} 
+\usepackage{fancyhdr} 
+\usepackage{lastpage} 
+\usepackage{tikz} 
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, calc}
+\usepackage{titlesec} 
+\usepackage{enumitem} 
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+
+% --- Configuration ---
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={ScienceQA Training and Validation},
+}
+
+\lstset{
+    backgroundcolor=\color{codegray},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{
+    \decoration
+    \small
+    © 2026 SURF · CC BY 4.0 ·
+    \href{https://creativecommons.org/licenses/by/4.0/}{License}
+    \quad · \quad
+    Page \thepage\ of \pageref{LastPage}
+}
+
+% Define your colors
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+\definecolor{codeframe}{rgb}{0.85,0.85,0.85}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.5}
+\definecolor{tipgreen}{RGB}{34, 139, 34}
+\definecolor{warnred}{RGB}{178, 34, 34}
+\definecolor{conceptblue}{RGB}{30, 80, 140}
+
+
+% Decorative Divider Command
+\newcommand{\decoration}{
+    \begin{center}
+        \textcolor{gray!50}{
+            $\star \quad \star \quad \star \quad \star \quad \star \quad \star \quad \star \quad \star \quad \star \quad \star$
+        }
+    \end{center}
+}
+
+% --- Custom Boxes ---
+\newtcolorbox{tipbox}[1][]{
+    colback=tipgreen!5,
+    colframe=tipgreen!70,
+    fonttitle=\bfseries,
+    title={\small\sffamily MLOps Tip},
+    sharp corners,
+    boxrule=0.5pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    #1
+}
+
+\newtcolorbox{warnbox}[1][]{
+    colback=warnred!5,
+    colframe=warnred!70,
+    fonttitle=\bfseries,
+    title={\small\sffamily Warning},
+    sharp corners,
+    boxrule=0.5pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    #1
+}
+
+\newtcolorbox{conceptbox}[2][]{
+    colback=conceptblue!5,
+    colframe=conceptblue!70,
+    fonttitle=\bfseries,
+    title={\small\sffamily #2},
+    sharp corners,
+    boxrule=0.5pt,
+    left=4pt, right=4pt, top=4pt, bottom=4pt,
+    #1
+}
+
+\newtcolorbox{graybox}[1][]{
+    colback=gray!8,
+    colframe=gray!40,
+    sharp corners,
+    boxrule=0.4pt,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    #1
+}
+
+% --- DOCUMENT START ---
+\begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=north west, xshift=2cm, yshift=-2cm] at (current page.north west) {
+            \includegraphics[height=1.5cm]{assets/surf.png} 
+        };
+        \node[anchor=north east, xshift=-2cm, yshift=-2cm] at (current page.north east) {
+            \includegraphics[height=1.5cm]{assets/uva.jpg} 
+        };
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{1cm}
+    {\scshape \Large University of Amsterdam \par}
+    \vspace{1.5cm}
+    {\large \textsc{SURF} \par}
+    {\large \textsc{High Performance Machine Learning Team} \par}
+    \vspace{0.5cm}
+    {\fontsize{30}{40}\selectfont \textbf{The MLOps Handbook} \par}
+    \vspace{0.2cm}
+    {\Large \textit{Data Pipelines, Optimization, and Validation} \par}
+    \vspace{0.2cm}
+    \decoration
+    \vspace{0.2cm}
+    {\Large Bachelor AI, January 2026 \par}
+    \vspace{1cm}
+
+    \begin{minipage}{0.85\textwidth}
+        \textbf{\large Introduction to Part II} \\
+        
+        Building upon the basics of Tensors and the Computation Graph, this guide focuses on the practical implementation of MLOps pipelines. We move away from interactive Notebooks and towards structured Python scripts to handle real-world datasets like ScienceQA.
+    \end{minipage}
+
+    \vfill
+\end{titlepage}
+
+\newpage
+
+\section{Real-World Data Loading: ScienceQA}
+
+Open the sample grid in the companion notebook. Each image inherits the subject of its ScienceQA question. Some subjects can be difficult to infer from the image alone.
+
+In MLOps, we do not manually zip lists, it is uncleanly. We use the \texttt{torch.utils.data.Dataset} class. This decouples data storage from model training.
+
+Use the Week 1 HDF5 export in \texttt{data/scienceqa/}. It contains image-bearing natural-science and social-science questions in their original splits. Images are converted to RGB and padded to $96\times96$ while preserving their aspect ratio.
+
+\begin{graybox}
+\textbf{ScienceQA Dataset Overview} \\[0.3em]
+\begin{tabular}{@{}ll@{}}
+\textbf{Format:} & HDF5 containers (\texttt{.h5}) \\
+\textbf{Image Size:} & $96 \times 96 \times 3$ (RGB) \\
+\textbf{Splits:} & Train, validation, test \\
+\textbf{Subject label:} & 0 = natural science, 1 = social science \\
+\end{tabular}
+\end{graybox}
+
+\subsection{The Dataset Class}
+
+The \texttt{Dataset} class must implement \texttt{\_\_len\_\_}, so it knows how many data points the dataset contains, and \texttt{\_\_getitem\_\_} to retrieve the $i$-th data point to make the batches.
+
+\begin{lstlisting}[language=python, caption=src/ml\_core/data/scienceqa.py]
+from pathlib import Path
+from typing import Callable, Optional, Tuple
+import h5py
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+
+class ScienceQADataset(Dataset):
+    """
+    ScienceQA Dataset reader for H5 format.
+    """
+    def __init__(self, x_path: str, y_path: str, transform: Optional[Callable] = None):
+        self.x_path = Path(x_path)
+        self.y_path = Path(y_path)
+        self.transform = transform
+
+        # MLOps Check: Verify files exist before crashing later
+        if not self.x_path.exists() or not self.y_path.exists():
+            raise FileNotFoundError(
+                f"ScienceQA files not found at {self.x_path} or {self.y_path}"
+            )
+
+        # Open in read mode (lazy loading with H5)
+        self.x_data = h5py.File(self.x_path, "r")["x"]
+        self.y_data = h5py.File(self.y_path, "r")["y"]
+
+    def __len__(self) -> int:
+        return len(self.x_data)
+
+    def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor]:
+        # Read specific index
+        image = self.x_data[idx]
+        label = self.y_data[idx].item()
+
+        # Ensure uint8 for PIL compatibility
+        image = image.astype(np.uint8)
+
+        if self.transform:
+            image = self.transform(image)
+
+        # CrossEntropyLoss requires Long (int64)
+        return image, torch.tensor(label, dtype=torch.long).squeeze()
+\end{lstlisting}
+
+\subsection{The DataLoaders}
+
+
+The \texttt{DataLoader} wraps the Dataset. It handles:
+\begin{itemize}
+    \item Batching (stacking samples).
+    \item Shuffling (randomizing order).
+    \item Parallel Loading (using \texttt{num\_workers} to use multiple CPU cores).
+\end{itemize}
+
+We use \texttt{torchvision.transforms} to preprocess data before it enters the network.
+With it we can use \texttt{transforms.Compose} to chain multiple transform steps together sequentially.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{4.5cm}p{9cm}@{}}
+\toprule
+\textbf{Transform} & \textbf{Effect} \\
+\midrule
+\texttt{ToPILImage()} & Converts numpy/tensor to PIL Image \\
+\texttt{ToTensor()} & $(H \times W \times C)$ $[0,255]$ $\rightarrow$ $(C \times H \times W)$ $[0.0, 1.0]$ \\
+\texttt{Normalize(mean, std)} & Standardizes: $x' = \frac{x - \mu}{\sigma}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lstlisting}[language=python, caption=src/ml\_core/data/factory.py]
+from pathlib import Path
+from typing import Dict, Tuple
+from torch.utils.data import DataLoader
+from torchvision import transforms
+from .scienceqa import ScienceQADataset
+
+def get_dataloaders(config: Dict) -> Tuple[DataLoader, DataLoader]:
+    data_cfg = config["data"]
+    base_path = Path(data_cfg["data_path"])
+
+    # Define the preprocessing pipeline
+    # 1. Convert raw data to PIL Image
+    # 2. Convert to Tensor (scales to 0-1)
+    # 3. Normalize to range [-1, 1] using mean=0.5, std=0.5
+    base_transform = transforms.Compose([
+        transforms.ToPILImage(),
+        transforms.ToTensor(),
+        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+    ])
+
+    # Initialize Datasets
+    train_ds = ScienceQADataset(
+        str(base_path / "train_x.h5"), 
+        str(base_path / "train_y.h5"), 
+        transform=base_transform
+    )
+    val_ds = ScienceQADataset(
+        str(base_path / "validation_x.h5"), 
+        str(base_path / "validation_y.h5"), 
+        transform=base_transform
+    )
+
+    # Create Loaders
+    train_loader = DataLoader(
+        train_ds, batch_size=data_cfg["batch_size"], 
+        shuffle=True, num_workers=data_cfg["num_workers"]
+    )
+    val_loader = DataLoader(
+        val_ds, batch_size=data_cfg["batch_size"], 
+        shuffle=False, num_workers=data_cfg["num_workers"]
+    )
+
+    return train_loader, val_loader
+\end{lstlisting}
+
+\section{Optimization}
+
+The Optimization module handles the update rule for your model parameters. The gradient is always pointing towards the "downhill" direction of the loss landscape but different optimizers interpret the gradient differently, affecting how the model navigates the loss landscape. There exists a plethora of optimizers engineered for general and specific purposes. The most used optimizer in practice has to be the \texttt{Adam} optimizer.
+
+\begin{enumerate}
+    \item SGD (Stochastic Gradient Descent): The classic algorithm. It updates parameters based on the gradient of the current batch. It updates weights by a small step $\eta$ (learning rate) in the direction of the gradient: $w = w - \eta \cdot \nabla w$. However, this can lead to "oscillations" in steep ravines. Which is why SGD+Momentum is preferred. Which introduces a momentum term that keeps track of the moving average of the previous gradients.
+    \item Adam: An adaptive optimization algorithm. It maintains a per-parameter learning rate. In general the \texttt{Adam} (which was developed here at UvA!) and \texttt{AdamW} optimizers are the most used ones. Unlike SGD, Adam maintains a separate learning rate for every single parameter in your model. It tracks both the mean (first moment) and the variance (second moment) of the gradients. If a parameter's gradient is consistently large, Adam slows down its updates to prevent overshooting. If a gradient is tiny, Adam boosts it to ensure the weight still learns. A variant \texttt{AdamW} has become popular to handle weight Decay (L2 Regularization) more effectively. AdamW is often preferred as it leads to better generalization on the validation set.
+\end{enumerate}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}p{2.5cm}p{5.5cm}p{5.5cm}@{}}
+\toprule
+& \textbf{SGD + Momentum} & \textbf{AdamW} \\
+\midrule
+\textbf{Update Rule} & $w = w - \eta \nabla w + \beta v$ & Adaptive per-parameter LR \\
+\textbf{Memory} & Low (stateless) & High (stores 2 moments/param) \\
+\textbf{Behavior} & Accumulates velocity, dampens noise & Tracks gradient mean \& variance \\
+\textbf{Use Case} & Large batches, fine-tuning & Default for most vision tasks \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both are pretty simple to set up in PyTorch, but beware that one incurs more memory usage and computation than the other!
+
+\begin{lstlisting}[language=python, caption=Optimizer Initialization]
+# SGD with Momentum
+optimizer = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+
+# AdamW (developed at UvA) - industry standard
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-2)
+\end{lstlisting}
+
+\subsection{Simplified Train Function}
+
+\begin{lstlisting}[language=python, caption=Simplified Training Epoch]
+def train_epoch(model, dataloader, optimizer, criterion, device):
+    """
+    Runs one epoch of training.
+    """
+    model.train() # Enable dropout/batchnorm layers
+    running_loss = 0.0
+    
+    for inputs, labels in dataloader:
+        # 1. Move data to GPU
+        inputs = inputs.to(device)
+        labels = labels.to(device)
+
+        # 2. Reset gradients
+        optimizer.zero_grad()
+        
+        # 3. Forward pass
+        outputs = model(inputs)
+
+        # 4. Compute loss
+        loss = criterion(outputs, labels)
+        
+        # 5. Backpropagation
+        loss.backward()
+        
+        # 6. Optimization step
+        optimizer.step()
+
+        running_loss += loss.item()
+
+    avg_loss = running_loss / len(dataloader)
+    return avg_loss
+\end{lstlisting}
+
+\section{Monitoring: Gradient Norms}
+
+In a standard MLOps pipeline, we don't just monitor Loss and Accuracy; we monitor the gradient norm. The norm (usually the $L_2$ norm) represents the total magnitude of the updates being applied to the model's weights.
+
+\subsection{Why Monitor Gradients?}
+
+We can use the gradient norm as a tool to diagnose issues during training. There are a few things that affect the gradients: 
+
+\begin{enumerate}
+    \item Vanishing and Exploding Gradients: In deep networks, gradients can shrink to zero (vanishing) or skyrocket to infinity (exploding) as they backpropagate. If your gradient norm is $10^{-7}$, the model has stopped learning; if it is $10^5$, the model is probably diverging.
+    \item Data Variance: ScienceQA includes diagrams, maps and photographs. Monitor gradient norms to identify batches that produce unusually large updates.
+    \item Training with Lower Precision (FP16): When training in half-precision to save memory, gradients can become so small they underflow to zero. 
+\end{enumerate}
+
+Some common fixes for this is making sure that the input data is well behaved around the origin. With complex data sometimes you just cannot help it and \texttt{gradient clipping} and \texttt{loss scaling} are commonly used to mitigate vanishing or exploding gradients.
+
+\begin{conceptbox}{Why Monitor Gradients?}
+\begin{tabular}{@{}p{3.5cm}p{10cm}@{}}
+\textbf{Vanishing} & Norm $\approx 10^{-7}$ $\rightarrow$ model stopped learning \\
+\textbf{Exploding} & Norm $\approx 10^{5}$ $\rightarrow$ model about to diverge \\
+\textbf{Data Variance} & Outlier batch causes gradient spike $\rightarrow$ use clipping \\
+\textbf{FP16 Training} & Gradients underflow to zero $\rightarrow$ verify loss scaling \\
+\end{tabular}
+\end{conceptbox}
+
+\subsection{Implementation: Tracking Global Norm}
+
+We calculate the global norm by summing the squares of all gradients across all parameters. This provides a single "health metric" for the training step.
+
+\begin{lstlisting}[language=python, caption=Tracking Gradient Norms]
+def train_epoch(model, dataloader, optimizer, criterion, device):
+    model.train()
+    grad_norms = []
+
+    for inputs, labels in dataloader:
+        # Here be training logic
+        # ...
+
+        # Calculate Total Gradient Norm ---
+        total_norm = 0
+        for p in model.parameters():
+            if p.grad is not None:
+                param_norm = p.grad.data.norm(2) # L2 Norm
+                total_norm += param_norm.item() ** 2
+        total_norm = total_norm ** 0.5
+        grad_norms.append(total_norm)
+
+        # Gradient Clipping (Optional but recommended for high variance)
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+
+        # optimizer.step()
+    
+    return grad_norms
+\end{lstlisting}
+
+\subsection{Interpreting the Plots}
+
+When you plot the gradient norms over time:
+\begin{enumerate}
+    \item Stable Training: The norm should fluctuate but remain within a consistent order of magnitude (e.g., between 0.1 and 5.0).
+    \item Spikes: Sharp spikes often correlate with "loss spikes." This suggests the model encountered a "hard" batch or the learning rate is too high.
+    \item Decay: As the model nears a local minimum, the gradient norm should naturally decrease, indicating the model is fine-tuning.
+\end{enumerate}
+
+\section{Validation: Testing Generalization}
+
+We must verify that the model generalizes to unseen data using a Validation Set. 
+
+\subsection{Training vs. Validation}
+
+The validation loop looks very similar to the training loop but with three differences:
+
+\begin{enumerate}
+    \item No Optimization: We do not call \texttt{optimizer.step()} or \texttt{loss.backward()}.
+    \item Model Mode: We call \texttt{model.eval()} to freeze layers like Dropout and BatchNorm.
+    \item Gradient Calculation: We wrap the loop in \texttt{with torch.no\_grad():} to save memory and time.
+\end{enumerate}
+
+\subsection{The Validation Loop}
+
+\begin{lstlisting}[language=python, caption=Validation Loop Example]
+def validate_epoch(model, dataloader, criterion, device):
+    """
+    Computes loss and accuracy on the validation set.
+    """
+    model.eval() # 1. Set to evaluation mode
+    val_loss = 0.0
+    correct_preds = 0
+    total_preds = 0
+    
+    # 2. Disable gradient calculation
+    with torch.no_grad():
+        for inputs, labels in dataloader:
+            inputs = inputs.to(device)
+            labels = labels.to(device)
+
+            # Forward pass only
+            outputs = model(inputs)
+            loss = criterion(outputs, labels)
+
+            val_loss += loss.item()
+            
+            # Calculate simple accuracy
+            # get class with highest probability
+            _, predicted = torch.max(outputs.data, 1) 
+            total_preds += labels.size(0)
+            correct_preds += (predicted == labels).sum().item()
+
+    avg_loss = val_loss / len(dataloader)
+    accuracy = correct_preds / total_preds
+    
+    return avg_loss, accuracy
+\end{lstlisting}
+
+% ----------------------------------------------------------------
+\section{Data Engineering and Profiling}
+
+Before training a single parameter, we must rigorously profile our data. Data is always treated as a first-class citizen; if the input data is biased, corrupted, or unnormalized, the model's performance will be capped regardless of the architecture used; garbage in, garbage out.
+
+\subsection{Inspecting HDF5 Containers}
+Since ScienceQA is stored in HDF5 format, we do not see raw images in a folder structure. We must first inspect the internal metadata to understand the keys and dimensions.
+
+\begin{lstlisting}[language=python, caption=Inspecting Data Structure]
+import h5py
+
+# Open the file in read-only mode to check structure
+with h5py.File('data/scienceqa/train_x.h5', 'r') as f:
+    print(f"Keys in file: {list(f.keys())}")
+    dataset = f['x']
+    print(f"Dataset Shape: {dataset.shape}") # (N, 96, 96, 3)
+    print(f"Data Type: {dataset.dtype}")     # uint8
+\end{lstlisting}
+
+\subsection{Strategy: Streaming Large Datasets}
+
+Stream images in batches so the memory required for profiling is independent of the split size.
+
+The strategy is to iterate through the HDF5 container in batches (e.g., 512 images at a time). For each batch, we update global accumulators for the sum and squared sum of pixel values. This allows us to calculate the exact global Mean and Standard Deviation using \href{https://jonisalonen.com/2013/deriving-welfords-method-for-computing-variance/}{Welford's Method} or equivalent incremental statistics, keeping the memory footprint negligible.
+
+\subsection{Class Balance Analysis}
+
+Count the labels in the training split before interpreting accuracy. Predicting the majority subject on every example gives a useful baseline.
+\begin{lstlisting}[language=python]
+with h5py.File('data/scienceqa/train_y.h5', 'r') as f:
+    counts = np.bincount(f['y'][:].reshape(-1), minlength=2)
+print('Natural science, social science:', counts)
+print('Majority baseline:', counts.max() / counts.sum())
+\end{lstlisting}
+
+\begin{tipbox}[title=Handling Imbalance]
+If you encounter a dataset with severe imbalance (e.g., 1:100), standard training will fail. You should use a \texttt{WeightedRandomSampler} in your DataLoader to oversample the minority class, or apply class weights to your Loss function (e.g., \texttt{pos\_weight} in BCEWithLogitsLoss).
+\end{tipbox}
+
+\subsection{Pixel Intensity and Normalization}
+
+Use the notebook to plot RGB pixel distributions and compute each channel's mean and standard deviation on the training split. Scale pixel values to $[0,1]$ before calculating constants for \texttt{Normalize}. Apply the same training constants to validation and test images. The example loader uses a fixed mean and standard deviation of 0.5 for each channel.
+
+\begin{warnbox}[title=Interpreting Odd Values]
+Inspect a few original images alongside the resized versions. White backgrounds in diagrams and padding around rectangular images both affect the channel statistics.
+\end{warnbox}
+
+\subsection{Outlier and Artifact Detection}
+
+Plot the distribution of mean image intensity. Inspect the brightest and darkest examples before deciding whether to filter them. A white background can be part of a valid diagram.
+
+\subsection{Visual Verification}
+
+In the notebook, compare randomly selected images from each subject with the brightest and darkest examples. Display the HDF5 row index and subject beside each image so you can trace an unexpected example back to the data.
+
+% ----------------------------------------------------------------
+
+\section*{Summary Checklist}
+
+To transition from basic experiments to a structured MLOps pipeline:
+
+\begin{enumerate}
+    \item Data Profiling: Conduct EDA on your H5 files. Check class distributions for imbalance and pixel intensities for necessary normalization values.
+    \item Data Pipeline: Use \texttt{ScienceQADataset} to handle lazy-loading of HDF5 data and \texttt{DataLoader} to manage parallel CPU workers for faster batching.
+    \item Instrumentation: Inside your training loop, track the gradient norm to monitor model health and identify vanishing/exploding gradients early.
+    \item Validation: Run a validation loop with \texttt{model.eval()} and \texttt{torch.no\_grad()} to measure generalization without wasting GPU memory.
+\end{enumerate}
+
+\end{document}
